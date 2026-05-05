@@ -1,0 +1,92 @@
+<div style="position:relative;min-height:100%">
+  <!-- Search bar -->
+  <div style="padding:10px 16px;background:var(--surface);border-bottom:1px solid var(--border)">
+    <div style="display:flex;align-items:center;background:var(--bg);border-radius:10px;padding:0 12px">
+      <i class="fas fa-search" style="color:var(--text-light);font-size:14px"></i>
+      <input type="text" placeholder="搜索订单号、客户名称、手机号..." style="flex:1;padding:10px 8px;border:none;background:transparent;font-size:14px;outline:none">
+    </div>
+  </div>
+
+  <div class="tabs-scroll">
+    <div class="tab-item active">全部 <span class="count">99</span></div>
+    <div class="tab-item">待付款 <span class="count">0</span></div>
+    <div class="tab-item">待提交 <span class="count">1</span></div>
+    <div class="tab-item">待发货 <span class="count">2</span></div>
+    <div class="tab-item">已完成 <span class="count">8</span></div>
+    <div class="tab-item">已作废 <span class="count">1</span></div>
+  </div>
+
+  <div class="order-card" onclick="navigateTo('order-detail')">
+    <div class="top">
+      <span class="order-no">
+        ORD202605040001
+        <span class="copy-btn" onclick="event.stopPropagation();copyText('ORD202605040001',this)" style="font-size:11px;color:var(--text-light);cursor:pointer;margin-left:4px"><i class="far fa-copy"></i></span>
+      </span>
+      <span class="status-badge pending">⏳ 待付款</span>
+    </div>
+    <div class="customer">
+      幸福母婴店 · 李芳
+      <span style="font-size:12px;color:var(--text-secondary);font-weight:400;margin-left:6px">138****5678</span>
+    </div>
+    <div style="font-size:12px;color:var(--text-secondary);margin-top:2px">
+      <i class="fas fa-map-marker-alt" style="font-size:10px;margin-right:2px"></i> 浙江省杭州市西湖区文三路88号
+    </div>
+    <div class="detail" style="margin-top:4px">
+      <span class="left">倍耀香808g × 3 · 10:30</span>
+      <span class="right">¥3,600</span>
+    </div>
+    <div class="actions">
+      <button class="btn primary" onclick="event.stopPropagation();navigateTo('order-pay')">在线付款</button>
+      <button class="btn outline" onclick="event.stopPropagation();navigateTo('order-detail')">详情</button>
+    </div>
+  </div>
+
+  <div class="order-card" onclick="navigateTo('order-detail')">
+    <div class="top">
+      <span class="order-no">
+        ORD202605040002
+        <span class="copy-btn" onclick="event.stopPropagation();copyText('ORD202605040002',this)" style="font-size:11px;color:var(--text-light);cursor:pointer;margin-left:4px"><i class="far fa-copy"></i></span>
+      </span>
+      <span class="status-badge paid">✅ 已付款</span>
+    </div>
+    <div class="customer">
+      阳光宝贝 · 王芳
+      <span style="font-size:12px;color:var(--text-secondary);font-weight:400;margin-left:6px">139****1234</span>
+    </div>
+    <div style="font-size:12px;color:var(--text-secondary);margin-top:2px">
+      <i class="fas fa-map-marker-alt" style="font-size:10px;margin-right:2px"></i> 浙江省杭州市拱墅区莫干山路100号
+    </div>
+    <div class="detail" style="margin-top:4px">
+      <span class="left">倍乐壮808g × 5 · 09:15</span>
+      <span class="right">¥5,200</span>
+    </div>
+    <div class="actions">
+      <button class="btn primary" onclick="event.stopPropagation();alert('发货')">发货</button>
+      <button class="btn outline" onclick="event.stopPropagation();navigateTo('order-detail')">详情</button>
+    </div>
+  </div>
+
+  <div class="order-card" onclick="navigateTo('order-detail')">
+    <div class="top">
+      <span class="order-no">
+        ORD202605030015
+        <span class="copy-btn" onclick="event.stopPropagation();copyText('ORD202605030015',this)" style="font-size:11px;color:var(--text-light);cursor:pointer;margin-left:4px"><i class="far fa-copy"></i></span>
+      </span>
+      <span class="status-badge cancelled">❌ 已作废</span>
+    </div>
+    <div class="customer">
+      爱婴坊 · 赵丽
+      <span style="font-size:12px;color:var(--text-secondary);font-weight:400;margin-left:6px">137****9876</span>
+    </div>
+    <div style="font-size:12px;color:var(--text-secondary);margin-top:2px">
+      <i class="fas fa-map-marker-alt" style="font-size:10px;margin-right:2px"></i> 浙江省杭州市西湖区XX路66号
+    </div>
+    <div class="detail" style="margin-top:4px">
+      <span class="left">倍乐高808g × 2 · 昨天</span>
+      <span class="right">¥2,400</span>
+    </div>
+    <div class="actions">
+      <button class="btn outline" onclick="event.stopPropagation();navigateTo('order-detail')">详情</button>
+    </div>
+  </div>
+</div>

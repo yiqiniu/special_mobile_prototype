@@ -1,0 +1,69 @@
+<!-- Status: order submitted -->
+<div class="status-header" style="background:linear-gradient(135deg,#e8f5e9,#c8e6c9);margin:8px 16px;margin-top:8px">
+  <div class="icon" style="background:var(--green)"><i class="fas fa-check"></i></div>
+  <div class="info">
+    <div class="main">下单成功！</div>
+    <div class="sub">订单号: ORD20260504120001 · 等待付款</div>
+  </div>
+</div>
+
+<!-- Order summary -->
+<div class="detail-section">
+  <h4><i class="fas fa-receipt"></i> 订单摘要</h4>
+  <div class="row"><span class="label">客户</span><span class="value">幸福母婴店</span></div>
+  <div class="row"><span class="label">成交人</span><span class="value">王磊（市场部）</span></div>
+  <div class="row"><span class="label">收货地址</span><span class="value" style="font-size:12px">浙江省杭州市西湖区文三路88号</span></div>
+  <div class="divider"></div>
+  <div class="product-item">
+    <div><div class="name">倍耀香808g</div><div class="spec">× 3箱</div></div>
+    <div class="subtotal" style="font-size:14px">¥3,600</div>
+  </div>
+  <div class="gift-item" style="margin-top:6px">
+    <i class="fas fa-gift"></i> 赠品: 倍乐壮试饮装 × 2罐
+  </div>
+  <div class="divider"></div>
+  <div class="row"><span class="label">商品金额</span><span class="value">¥3,600</span></div>
+  <div class="row"><span class="label">优惠</span><span class="value" style="color:var(--green)">-¥200</span></div>
+  <div class="row" style="font-weight:700;font-size:16px">
+    <span class="label">应付金额</span>
+    <span class="value" style="color:var(--red)">¥3,400</span>
+  </div>
+</div>
+
+<!-- Payment options -->
+<div class="detail-section">
+  <h4><i class="fas fa-credit-card"></i> 选择付款方式</h4>
+  <div style="display:flex;flex-direction:column;gap:10px;margin-top:4px">
+    <!-- Balance payment -->
+    <div style="display:flex;align-items:center;gap:12px;padding:14px 16px;border:2px solid var(--primary);border-radius:12px;background:#f0f7ff;cursor:pointer">
+      <div style="width:44px;height:44px;border-radius:10px;background:var(--primary);color:#fff;display:flex;align-items:center;justify-content:center;font-size:20px">
+        <i class="fas fa-wallet"></i>
+      </div>
+      <div style="flex:1">
+        <div style="font-size:15px;font-weight:600;color:var(--text)">余额支付</div>
+        <div style="font-size:12px;color:var(--text-secondary);margin-top:2px">账户余额: ¥12,500.00 <span style="color:var(--green);font-weight:500">足够支付</span></div>
+      </div>
+      <div style="width:22px;height:22px;border-radius:50%;border:2px solid var(--primary);display:flex;align-items:center;justify-content:center">
+        <div style="width:12px;height:12px;border-radius:50%;background:var(--primary)"></div>
+      </div>
+    </div>
+
+    <!-- Payment code -->
+    <div style="display:flex;align-items:center;gap:12px;padding:14px 16px;border:1.5px solid var(--border);border-radius:12px;cursor:pointer;opacity:.7">
+      <div style="width:44px;height:44px;border-radius:10px;background:var(--orange);color:#fff;display:flex;align-items:center;justify-content:center;font-size:20px">
+        <i class="fas fa-qrcode"></i>
+      </div>
+      <div style="flex:1">
+        <div style="font-size:15px;font-weight:600;color:var(--text)">付款码</div>
+        <div style="font-size:12px;color:var(--text-secondary);margin-top:2px">生成付款码，分享给客户扫码支付</div>
+      </div>
+      <div style="width:22px;height:22px;border-radius:50%;border:1.5px solid var(--border);display:flex;align-items:center;justify-content:center"></div>
+    </div>
+  </div>
+</div>
+
+<!-- Action buttons -->
+<div style="padding:16px;display:flex;gap:10px">
+  <button class="btn outline" style="flex:1;padding:14px;border-radius:12px;font-size:15px;font-weight:600;cursor:pointer;border:1.5px solid var(--primary);background:transparent;color:var(--primary)" onclick="alert('稍后付款')">稍后付款</button>
+  <button class="btn primary" style="flex:1;padding:14px;border-radius:12px;font-size:15px;font-weight:600;cursor:pointer;border:none;background:var(--primary);color:#fff" onclick="alert('余额支付成功！')">确认付款</button>
+</div>

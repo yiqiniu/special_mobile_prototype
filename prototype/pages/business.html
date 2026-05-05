@@ -1,0 +1,99 @@
+<!-- Global search -->
+<div style="padding:10px 16px;background:var(--surface);border-bottom:1px solid var(--border)">
+  <div style="display:flex;align-items:center;background:var(--bg);border-radius:10px;padding:0 12px">
+    <i class="fas fa-search" style="color:var(--text-light);font-size:14px"></i>
+    <input type="text" placeholder="搜索订单号、客户名称、功能..." style="flex:1;padding:10px 8px;border:none;background:transparent;font-size:14px;outline:none">
+  </div>
+</div>
+
+<!-- Group: 订单 -->
+<div style="padding:16px 16px 4px">
+  <div style="display:flex;align-items:center;gap:8px;margin-bottom:10px">
+    <div style="width:28px;height:28px;border-radius:8px;background:#e3f2fd;display:flex;align-items:center;justify-content:center;color:var(--primary);font-size:14px"><i class="fas fa-shopping-cart"></i></div>
+    <span style="font-size:16px;font-weight:600;color:var(--text)">订单</span>
+  </div>
+  <div style="display:grid;grid-template-columns:1fr 1fr 1fr 1fr;gap:8px">
+    <div class="card-compact" onclick="navigateTo('order')">
+      <div class="icon blue"><i class="fas fa-shopping-cart"></i></div>
+      <div class="name">订单管理</div>
+    </div>
+    <div class="card-compact" onclick="alert('预存订单')">
+      <div class="icon green"><i class="fas fa-boxes"></i></div>
+      <div class="name">预存订单</div>
+    </div>
+    <div class="card-compact" onclick="alert('线下收款')">
+      <div class="icon orange"><i class="fas fa-hand-holding-usd"></i></div>
+      <div class="name">线下收款</div>
+    </div>
+    <div class="card-compact" onclick="alert('售后管理')">
+      <div class="icon purple"><i class="fas fa-undo-alt"></i></div>
+      <div class="name">售后管理</div>
+    </div>
+  </div>
+</div>
+
+<!-- Group: 客户 -->
+<div style="padding:8px 16px 4px">
+  <div style="display:flex;align-items:center;gap:8px;margin-bottom:10px">
+    <div style="width:28px;height:28px;border-radius:8px;background:#e8f5e9;display:flex;align-items:center;justify-content:center;color:var(--green);font-size:14px"><i class="fas fa-store"></i></div>
+    <span style="font-size:16px;font-weight:600;color:var(--text)">客户</span>
+  </div>
+  <div style="display:grid;grid-template-columns:1fr 1fr 1fr 1fr;gap:8px">
+    <div class="card-compact" onclick="navigateTo('customer')">
+      <div class="icon blue"><i class="fas fa-store-alt"></i></div>
+      <div class="name">客户管理</div>
+    </div>
+    <div class="card-compact" onclick="navigateTo('auth-create')">
+      <div class="icon green"><i class="fas fa-file-signature"></i></div>
+      <div class="name">申请授权</div>
+    </div>
+  </div>
+</div>
+
+<!-- Group: 统计 -->
+<div style="padding:8px 16px 4px">
+  <div style="display:flex;align-items:center;gap:8px;margin-bottom:10px">
+    <div style="width:28px;height:28px;border-radius:8px;background:#fff3e0;display:flex;align-items:center;justify-content:center;color:var(--orange);font-size:14px"><i class="fas fa-chart-bar"></i></div>
+    <span style="font-size:16px;font-weight:600;color:var(--text)">统计</span>
+  </div>
+  <div style="display:grid;grid-template-columns:1fr 1fr 1fr 1fr;gap:8px">
+    <div class="card-compact" onclick="alert('今日概况')">
+      <div class="icon blue"><i class="fas fa-chart-pie"></i></div>
+      <div class="name">今日概况</div>
+    </div>
+    <div class="card-compact" onclick="alert('销售报表')">
+      <div class="icon green"><i class="fas fa-chart-line"></i></div>
+      <div class="name">销售报表</div>
+    </div>
+  </div>
+</div>
+
+<!-- Group: 其他（商品码管理） -->
+<div style="padding:8px 16px 16px">
+  <div style="display:flex;align-items:center;gap:8px;margin-bottom:10px">
+    <div style="width:28px;height:28px;border-radius:8px;background:#f3e5f5;display:flex;align-items:center;justify-content:center;color:#7b1fa2;font-size:14px"><i class="fas fa-qrcode"></i></div>
+    <span style="font-size:16px;font-weight:600;color:var(--text)">其他（商品码管理）</span>
+  </div>
+  <div style="display:grid;grid-template-columns:1fr 1fr 1fr 1fr;gap:8px">
+    <div class="card-compact" onclick="alert('桶码批次管理')">
+      <div class="icon purple"><i class="fas fa-qrcode"></i></div>
+      <div class="name">桶码批次</div>
+    </div>
+    <div class="card-compact" onclick="alert('箱码批次管理')">
+      <div class="icon blue"><i class="fas fa-qrcode"></i></div>
+      <div class="name">箱码批次</div>
+    </div>
+    <div class="card-compact" onclick="alert('内码批次管理')">
+      <div class="icon green"><i class="fas fa-qrcode"></i></div>
+      <div class="name">内码批次</div>
+    </div>
+    <div class="card-compact" onclick="alert('桶码归属查询')">
+      <div class="icon orange"><i class="fas fa-search"></i></div>
+      <div class="name">桶码查询</div>
+    </div>
+  </div>
+</div>
+
+<div style="padding:0 16px 16px;font-size:11px;color:var(--text-light);text-align:center">
+  <i class="fas fa-lock" style="margin-right:4px"></i>根据权限动态显示分组和模块
+</div>
