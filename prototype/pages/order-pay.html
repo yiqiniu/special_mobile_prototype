@@ -9,8 +9,8 @@
 
 <!-- Payment code card -->
 <div style="margin:8px 16px;background:var(--surface);border-radius:16px;padding:24px 16px;box-shadow:var(--shadow-lg);text-align:center">
-  <div style="font-size:14px;font-weight:600;color:var(--text);margin-bottom:4px">在线付款码</div>
-  <div style="font-size:12px;color:var(--text-light);margin-bottom:16px">分享此付款码给客户，客户扫码后完成支付</div>
+  <div style="font-size:14px;font-weight:600;color:var(--text);margin-bottom:4px">付款详情</div>
+  <div style="font-size:12px;color:var(--text-light);margin-bottom:16px">将此付款码分享给客户扫码支付</div>
 
   <!-- Payment code display -->
   <div style="width:200px;height:200px;margin:0 auto;background:#fff;border:2px solid var(--border);border-radius:16px;display:flex;flex-direction:column;align-items:center;justify-content:center;padding:16px">
@@ -37,17 +37,14 @@
   </div>
 
   <div style="margin-top:12px;font-size:13px;color:var(--text-secondary)">
-    付款码有效期: <span style="color:var(--orange);font-weight:600">30分钟</span>
+    当日 <span style="color:var(--orange);font-weight:600">24:00</span> 二维码自动作废
   </div>
 </div>
 
 <!-- Share & Actions -->
 <div style="padding:0 16px;display:flex;gap:10px">
-  <button style="flex:1;padding:14px;border-radius:12px;font-size:15px;font-weight:600;cursor:pointer;border:1.5px solid var(--primary);background:transparent;color:var(--primary)">
-    <i class="fas fa-share-alt" style="margin-right:6px"></i>分享付款码
-  </button>
-  <button style="flex:1;padding:14px;border-radius:12px;font-size:15px;font-weight:600;cursor:pointer;border:none;background:var(--primary);color:#fff" onclick="alert('已通知客户，等待支付中...')">
-    通知客户
+  <button style="flex:1;padding:14px;border-radius:12px;font-size:15px;font-weight:600;cursor:pointer;border:none;background:var(--primary);color:#fff" onclick="this.textContent=.已复制.;setTimeout(window.close,1500)">
+    <i class="fas fa-share-alt" style="margin-right:6px"></i>📤 分享付款码
   </button>
 </div>
 

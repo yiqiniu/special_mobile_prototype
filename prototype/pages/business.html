@@ -17,17 +17,17 @@
       <div class="icon blue"><i class="fas fa-shopping-cart"></i></div>
       <div class="name">订单管理</div>
     </div>
-    <div class="card-compact" onclick="alert('预存订单')">
+    <div class="card-compact" onclick="navigateTo('prestored')">
       <div class="icon green"><i class="fas fa-boxes"></i></div>
       <div class="name">预存订单</div>
     </div>
-    <div class="card-compact" onclick="alert('线下收款')">
+    <div class="card-compact" onclick="navigateTo('offline-pay')">
       <div class="icon orange"><i class="fas fa-hand-holding-usd"></i></div>
       <div class="name">线下收款</div>
     </div>
-    <div class="card-compact" onclick="alert('售后管理')">
+    <div class="card-compact" onclick="navigateTo('drainage')">
       <div class="icon purple"><i class="fas fa-undo-alt"></i></div>
-      <div class="name">售后管理</div>
+      <div class="name">引流活动</div>
     </div>
   </div>
 </div>
@@ -47,6 +47,10 @@
       <div class="icon green"><i class="fas fa-file-signature"></i></div>
       <div class="name">申请授权</div>
     </div>
+    <div class="card-compact" onclick="navigateTo('potential-area')">
+      <div class="icon orange"><i class="fas fa-binoculars"></i></div>
+      <div class="name">潜在客户</div>
+    </div>
   </div>
 </div>
 
@@ -57,11 +61,11 @@
     <span style="font-size:16px;font-weight:600;color:var(--text)">统计</span>
   </div>
   <div style="display:grid;grid-template-columns:1fr 1fr 1fr 1fr;gap:8px">
-    <div class="card-compact" onclick="alert('今日概况')">
+    <div class="card-compact" onclick="navigateTo('today-overview')">
       <div class="icon blue"><i class="fas fa-chart-pie"></i></div>
       <div class="name">今日概况</div>
     </div>
-    <div class="card-compact" onclick="alert('销售报表')">
+    <div class="card-compact" onclick="navigateTo('sales-report')">
       <div class="icon green"><i class="fas fa-chart-line"></i></div>
       <div class="name">销售报表</div>
     </div>
@@ -75,19 +79,11 @@
     <span style="font-size:16px;font-weight:600;color:var(--text)">其他（商品码管理）</span>
   </div>
   <div style="display:grid;grid-template-columns:1fr 1fr 1fr 1fr;gap:8px">
-    <div class="card-compact" onclick="alert('桶码批次管理')">
+    <div class="card-compact" onclick="navigateTo('code-manage')">
       <div class="icon purple"><i class="fas fa-qrcode"></i></div>
-      <div class="name">桶码批次</div>
+      <div class="name">一维一码</div>
     </div>
-    <div class="card-compact" onclick="alert('箱码批次管理')">
-      <div class="icon blue"><i class="fas fa-qrcode"></i></div>
-      <div class="name">箱码批次</div>
-    </div>
-    <div class="card-compact" onclick="alert('内码批次管理')">
-      <div class="icon green"><i class="fas fa-qrcode"></i></div>
-      <div class="name">内码批次</div>
-    </div>
-    <div class="card-compact" onclick="alert('桶码归属查询')">
+    <div class="card-compact" onclick="navigateTo('code-query')">
       <div class="icon orange"><i class="fas fa-search"></i></div>
       <div class="name">桶码查询</div>
     </div>

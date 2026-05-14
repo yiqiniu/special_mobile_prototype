@@ -15,18 +15,42 @@ const pageTitles = {
   'order-pay': '在线付款',
   customer: '客户管理',
   'customer-detail': '客户详情',
+  'customer-edit': '编辑客户',
   audit: '授权申请',
   'auth-create': '新建授权申请',
-  ai: 'AI 助手'
+  ai: 'AI 助手',
+  profile: '我的',
+  'today-overview': '今日概况',
+  prestored: '预存订单',
+  'prestored-create': '新建预存',
+  'prestored-detail': '预存详情',
+  'prestored-pay': '预存付款码',
+  'prestored-use': '使用预存',
+  'offline-pay': '线下收款',
+  'offline-pay-create': '新建收款',
+  'offline-pay-code': '付款码',
+  'potential-area': '潜在客户',
+  'potential-list': '潜在客户列表',
+  'code-manage': '一维一码管理',
+  'code-query': '码查询',
+  drainage: '引流活动订单',
+  'drainage-create': '申请活动',
+  'drainage-pay': '付款码',
+  'audit-detail': '授权审核详情',
+  'sales-report': '销售报表',
 };
 
 // Pages that hide the back button
-const noBackPages = ['workspace', 'business', 'customer', 'ai', 'login'];
+const noBackPages = ['workspace', 'business', 'ai', 'profile', 'login'];
 
 // Pages that show the bottom add bar — {text, target(navigateTo)}
 const addBarConfig = {
   order:      { text: '新建订单',     target: 'order-create' },
-  audit:      { text: '新建授权申请', target: 'auth-create' }
+  audit:      { text: '新建授权申请', target: 'auth-create' },
+  prestored:  { text: '新建预存',     target: 'prestored-create' },
+  'offline-pay': { text: '新建收款',  target: 'offline-pay-create' },
+  drainage:   { text: '申请活动',     target: 'drainage-create' },
+  'code-manage': { text: '新建批次', target: null }
 };
 
 // ---- Load a page from its template ----
@@ -61,7 +85,9 @@ async function showPage(id) {
   if (addBarConfig[id]) {
     const cfg = addBarConfig[id];
     addBtn.innerHTML = '<i class="fas fa-plus"></i> ' + cfg.text;
-    addBtn.onclick = function() { navigateTo(cfg.target); };
+    addBtn.onclick = function() {
+      if (cfg.target) navigateTo(cfg.target);
+    };
     addBar.classList.add('show');
   } else {
     addBar.classList.remove('show');
@@ -78,6 +104,12 @@ async function loadPageContent(id, container) {
     if (!resp.ok) throw new Error('Page not found');
     const html = await resp.text();
     container.innerHTML = html;
+    container.querySelectorAll('script').forEach(function(s) {
+      var ns = document.createElement('script');
+      Array.from(s.attributes).forEach(function(a) { ns.setAttribute(a.name, a.value); });
+      ns.textContent = s.textContent;
+      s.parentNode.replaceChild(ns, s);
+    });
   } catch (e) {
     // Fallback: show error with instructions
     container.innerHTML = `<div style="display:flex;flex-direction:column;align-items:center;justify-content:center;height:100%;padding:40px;text-align:center;color:var(--text-light)">
@@ -109,14 +141,6 @@ function switchTab(id) {
   pageStack.length = 1;
   pageStack.push(id);
   showPage(id);
-}
-
-// ---- Drawer ----
-function toggleDrawer() {
-  const overlay = document.getElementById('drawerOverlay');
-  const drawer = document.getElementById('drawer');
-  overlay.classList.toggle('show');
-  drawer.classList.toggle('show');
 }
 
 // ---- Copy text to clipboard ----

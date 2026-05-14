@@ -678,6 +678,7 @@ body {
 .staff-item .info { flex: 1; }
 .staff-item .info .name { font-size: 14px; font-weight: 500; }
 .staff-item .info .role { font-size: 12px; color: var(--text-light); }
+.staff-item .info .phone2 { font-size: 12px; color: var(--text-light); }
 
 /* ============= AUTHORIZATION LIST ============= */
 .audit-card {
@@ -852,6 +853,63 @@ body {
   border-top: 1px solid var(--border);
   flex-shrink: 0;
 }
+
+.profile-page { padding-top: 8px; }
+.profile-hero {
+  margin: 0 16px;
+  padding: 12px 14px;
+  border-radius: 14px;
+  background: linear-gradient(135deg, var(--primary) 0%, var(--primary-dark) 100%);
+  color: #fff;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  box-shadow: var(--shadow);
+}
+.profile-hero .avatar {
+  width: 44px;
+  height: 44px;
+  border-radius: 50%;
+  background: rgba(255,255,255,.2);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 18px;
+  font-weight: 700;
+}
+.profile-hero .meta { flex: 1; }
+.profile-hero .name { font-size: 16px; font-weight: 700; line-height: 1.2; }
+.profile-hero .phone { font-size: 12px; font-weight: 400; opacity: .75; margin-left: 8px; }
+.profile-hero .tags { display: flex; gap: 6px; flex-wrap: wrap; margin-top: 2px; }
+.profile-hero .tags span {
+  padding: 2px 8px;
+  border-radius: 999px;
+  font-size: 10px;
+  background: rgba(255,255,255,.18);
+}
+.perm-grid { display: flex; flex-wrap: wrap; gap: 8px; }
+.perm-chip {
+  padding: 6px 10px;
+  border-radius: 999px;
+  background: #eef4ff;
+  color: var(--primary);
+  font-size: 12px;
+  font-weight: 500;
+}
+.setting-item {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 12px 0;
+  border-bottom: 1px solid var(--border);
+  font-size: 14px;
+  color: var(--text);
+  cursor: pointer;
+}
+.setting-item:last-child { border-bottom: none; }
+.setting-item span { display: inline-flex; align-items: center; gap: 8px; }
+.setting-item i { color: var(--text-secondary); }
+.setting-extra { color: var(--text-light); }
 
 /* ============= PROFILE DRAWER ============= */
 .drawer-overlay {

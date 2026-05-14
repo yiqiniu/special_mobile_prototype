@@ -1,0 +1,128 @@
+<div style="padding:16px;padding-bottom:20px">
+
+  <!-- Date Range Selector -->
+  <div style="background:var(--surface);border-radius:12px;padding:14px 16px;box-shadow:var(--shadow);margin-bottom:12px">
+    <div style="display:flex;gap:6px;margin-bottom:10px">
+      <div class="tab-item active" style="font-size:12px;padding:6px 12px;border-bottom:none;border-radius:6px;background:var(--primary);color:#fff;font-weight:600;cursor:pointer" onclick="switchReportPeriod(this,'day')">今日</div>
+      <div class="tab-item" style="font-size:12px;padding:6px 12px;border-bottom:none;border-radius:6px;background:var(--bg);color:var(--text-secondary);font-weight:500;cursor:pointer" onclick="switchReportPeriod(this,'week')">本周</div>
+      <div class="tab-item" style="font-size:12px;padding:6px 12px;border-bottom:none;border-radius:6px;background:var(--bg);color:var(--text-secondary);font-weight:500;cursor:pointer" onclick="switchReportPeriod(this,'month')">本月</div>
+      <div class="tab-item" style="font-size:12px;padding:6px 12px;border-bottom:none;border-radius:6px;background:var(--bg);color:var(--text-secondary);font-weight:500;cursor:pointer" onclick="switchReportPeriod(this,'custom')">自定义</div>
+    </div>
+    <div id="customDateRange" style="display:none">
+      <div style="display:flex;gap:6px;align-items:center">
+        <input type="text" placeholder="开始日期" value="2026-05-01" style="flex:1;padding:8px 10px;border:1.5px solid var(--border);border-radius:8px;font-size:13px;outline:none;background:var(--bg)">
+        <span style="font-size:12px;color:var(--text-light)">~</span>
+        <input type="text" placeholder="结束日期" value="2026-05-07" style="flex:1;padding:8px 10px;border:1.5px solid var(--border);border-radius:8px;font-size:13px;outline:none;background:var(--bg)">
+      </div>
+    </div>
+  </div>
+
+  <!-- KPI Cards -->
+  <div style="display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-bottom:12px">
+    <div style="background:var(--surface);border-radius:12px;padding:14px 16px;box-shadow:var(--shadow)">
+      <div style="font-size:12px;color:var(--text-light);margin-bottom:4px"><i class="fas fa-chart-line" style="color:var(--primary)"></i> 销售额</div>
+      <div style="font-size:22px;font-weight:700;color:var(--text)">¥34,800</div>
+      <div style="font-size:11px;color:var(--green);margin-top:2px">↑ 12.5% 较上期</div>
+    </div>
+    <div style="background:var(--surface);border-radius:12px;padding:14px 16px;box-shadow:var(--shadow)">
+      <div style="font-size:12px;color:var(--text-light);margin-bottom:4px"><i class="fas fa-shopping-cart" style="color:var(--orange)"></i> 订单数</div>
+      <div style="font-size:22px;font-weight:700;color:var(--text)">24</div>
+      <div style="font-size:11px;color:var(--green);margin-top:2px">↑ 8.3% 较上期</div>
+    </div>
+    <div style="background:var(--surface);border-radius:12px;padding:14px 16px;box-shadow:var(--shadow)">
+      <div style="font-size:12px;color:var(--text-light);margin-bottom:4px"><i class="fas fa-store" style="color:var(--green)"></i> 客户数</div>
+      <div style="font-size:22px;font-weight:700;color:var(--text)">18</div>
+      <div style="font-size:11px;color:var(--green);margin-top:2px">↑ 5.9% 较上期</div>
+    </div>
+    <div style="background:var(--surface);border-radius:12px;padding:14px 16px;box-shadow:var(--shadow)">
+      <div style="font-size:12px;color:var(--text-light);margin-bottom:4px"><i class="fas fa-boxes" style="color:var(--purple)"></i> 主品箱数</div>
+      <div style="font-size:22px;font-weight:700;color:var(--text)">156 箱</div>
+      <div style="font-size:11px;color:var(--green);margin-top:2px">↑ 15.2% 较上期</div>
+    </div>
+  </div>
+
+  <!-- Trend Chart Placeholder -->
+  <div class="trend-card" style="margin:0 0 12px">
+    <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:8px">
+      <h4 style="font-size:14px;font-weight:600;color:var(--text)">销售趋势</h4>
+      <div style="display:flex;gap:6px">
+        <span style="font-size:11px;padding:2px 8px;border-radius:4px;background:#e3f2fd;color:var(--primary);cursor:pointer" onclick="switchTrendType(this,'sales')">销售额</span>
+        <span style="font-size:11px;padding:2px 8px;border-radius:4px;background:var(--bg);color:var(--text-light);cursor:pointer" onclick="switchTrendType(this,'orders')">订单量</span>
+      </div>
+    </div>
+    <div class="chart-placeholder">
+      <i class="fas fa-chart-area" style="margin-right:6px"></i> 销售趋势图
+    </div>
+  </div>
+
+  <!-- Product Ranking -->
+  <div style="background:var(--surface);border-radius:12px;padding:14px 16px;box-shadow:var(--shadow);margin-bottom:12px">
+    <h4 style="font-size:14px;font-weight:600;color:var(--text);margin-bottom:8px"><i class="fas fa-trophy"></i> 商品销量排行</h4>
+    <div style="padding:4px 0">
+      <div style="display:flex;justify-content:space-between;align-items:center;padding:8px 0;border-bottom:1px solid var(--border)">
+        <div style="display:flex;align-items:center;gap:8px">
+          <span style="width:20px;height:20px;border-radius:50%;background:var(--primary);color:#fff;display:flex;align-items:center;justify-content:center;font-size:11px;font-weight:700">1</span>
+          <span style="font-size:14px;font-weight:500;color:var(--text)">倍耀香 808g</span>
+        </div>
+        <span style="font-size:14px;font-weight:600;color:var(--red)">¥18,600</span>
+      </div>
+      <div style="display:flex;justify-content:space-between;align-items:center;padding:8px 0;border-bottom:1px solid var(--border)">
+        <div style="display:flex;align-items:center;gap:8px">
+          <span style="width:20px;height:20px;border-radius:50%;background:var(--orange);color:#fff;display:flex;align-items:center;justify-content:center;font-size:11px;font-weight:700">2</span>
+          <span style="font-size:14px;font-weight:500;color:var(--text)">倍乐壮 808g</span>
+        </div>
+        <span style="font-size:14px;font-weight:600;color:var(--red)">¥10,200</span>
+      </div>
+      <div style="display:flex;justify-content:space-between;align-items:center;padding:8px 0;border-bottom:1px solid var(--border)">
+        <div style="display:flex;align-items:center;gap:8px">
+          <span style="width:20px;height:20px;border-radius:50%;background:var(--green);color:#fff;display:flex;align-items:center;justify-content:center;font-size:11px;font-weight:700">3</span>
+          <span style="font-size:14px;font-weight:500;color:var(--text)">倍乐高 808g</span>
+        </div>
+        <span style="font-size:14px;font-weight:600;color:var(--red)">¥6,000</span>
+      </div>
+    </div>
+  </div>
+
+  <!-- Area Breakdown -->
+  <div style="background:var(--surface);border-radius:12px;padding:14px 16px;box-shadow:var(--shadow)">
+    <h4 style="font-size:14px;font-weight:600;color:var(--text);margin-bottom:8px"><i class="fas fa-map"></i> 区域销售</h4>
+    <div style="padding:4px 0">
+      <div style="display:flex;justify-content:space-between;align-items:center;padding:8px 0;border-bottom:1px solid var(--border);font-size:13px">
+        <span style="font-weight:500">西湖区</span>
+        <span style="color:var(--red);font-weight:600">¥12,400</span>
+      </div>
+      <div style="display:flex;justify-content:space-between;align-items:center;padding:8px 0;border-bottom:1px solid var(--border);font-size:13px">
+        <span style="font-weight:500">拱墅区</span>
+        <span style="color:var(--red);font-weight:600">¥9,800</span>
+      </div>
+      <div style="display:flex;justify-content:space-between;align-items:center;padding:8px 0;font-size:13px">
+        <span style="font-weight:500">滨江区</span>
+        <span style="color:var(--red);font-weight:600">¥7,600</span>
+      </div>
+    </div>
+  </div>
+</div>
+
+<script>
+function switchReportPeriod(el, period) {
+  var parent = el.parentElement;
+  parent.querySelectorAll('div').forEach(function(d) {
+    d.style.background = 'var(--bg)';
+    d.style.color = 'var(--text-secondary)';
+    d.style.fontWeight = '500';
+  });
+  el.style.background = 'var(--primary)';
+  el.style.color = '#fff';
+  el.style.fontWeight = '600';
+  document.getElementById('customDateRange').style.display = period === 'custom' ? 'block' : 'none';
+}
+function switchTrendType(el, type) {
+  var parent = el.parentElement;
+  parent.querySelectorAll('span').forEach(function(s) {
+    s.style.background = 'var(--bg)';
+    s.style.color = 'var(--text-light)';
+  });
+  el.style.background = '#e3f2fd';
+  el.style.color = 'var(--primary)';
+}
+</script>

@@ -1,0 +1,82 @@
+<div style="padding:16px">
+  <!-- Query form -->
+  <div style="background:var(--surface);border-radius:12px;padding:16px;box-shadow:var(--shadow);margin-bottom:12px">
+    <div style="display:flex;gap:6px;margin-bottom:10px;align-items:center">
+      <select id="queryType" style="padding:10px 8px;border:1.5px solid var(--border);border-radius:8px;font-size:14px;outline:none;background:var(--surface);width:80px">
+        <option value="1">桶码</option>
+        <option value="2">内码</option>
+        <option value="3">箱码</option>
+      </select>
+      <input type="text" id="codeInput" placeholder="输入桶码/内码/箱码..." style="flex:1;padding:10px 12px;border:1.5px solid var(--border);border-radius:8px;font-size:14px;outline:none">
+    </div>
+    <div style="display:flex;gap:6px;align-items:center;margin-bottom:10px">
+      <span style="font-size:13px;color:var(--text-secondary);white-space:nowrap">或订单号:</span>
+      <input type="text" id="orderInput" placeholder="输入订单号..." style="flex:1;padding:10px 12px;border:1.5px solid var(--border);border-radius:8px;font-size:14px;outline:none">
+    </div>
+    <button onclick="doQuery()" style="width:100%;padding:12px;background:var(--primary);color:#fff;border:none;border-radius:10px;font-size:15px;font-weight:600;cursor:pointer">
+      <i class="fas fa-search" style="margin-right:6px"></i>查询
+    </button>
+  </div>
+
+  <!-- Empty state -->
+  <div id="emptyState" style="display:flex;flex-direction:column;align-items:center;justify-content:center;padding:60px 20px;text-align:center">
+    <div style="font-size:48px;color:var(--text-light);margin-bottom:12px">📋</div>
+    <div style="font-size:15px;color:var(--text-secondary);margin-bottom:4px">输入桶码/内码/箱码或订单号</div>
+    <div style="font-size:13px;color:var(--text-light)">点击查询查看记录</div>
+  </div>
+
+  <!-- Results (hidden initially) -->
+  <div id="queryResults" style="display:none">
+    <div style="font-size:13px;color:var(--text-secondary);margin-bottom:8px">查询结果（共 <strong style="color:var(--text)">2</strong> 条）</div>
+    <div style="background:var(--surface);border-radius:12px;padding:14px 16px;box-shadow:var(--shadow);margin-bottom:8px;cursor:pointer" onclick="this.querySelector('.status-badge').textContent='已查看'">
+      <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:4px">
+        <span style="font-size:13px;font-weight:600;color:var(--primary);cursor:pointer">TC202605010001</span>
+        <span class="status-badge paid">已出库</span>
+      </div>
+      <div style="font-size:13px;color:var(--text)">【新包】倍乐高儿童成长奶粉808克</div>
+      <div style="display:flex;justify-content:space-between;font-size:12px;color:var(--text-light);margin-top:4px">
+        <span>幸福母婴店 · 李芳</span>
+        <span>ORD202605040001</span>
+      </div>
+      <div style="font-size:11px;color:var(--text-light);margin-top:2px">2026-05-04 10:30</div>
+    </div>
+    <div style="background:var(--surface);border-radius:12px;padding:14px 16px;box-shadow:var(--shadow);cursor:pointer" onclick="this.querySelector('.status-badge').textContent='已查看'">
+      <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:4px">
+        <span style="font-size:13px;font-weight:600;color:var(--primary);cursor:pointer">TC202605010002</span>
+        <span class="status-badge pending">生产</span>
+      </div>
+      <div style="font-size:13px;color:var(--text)">【新包】倍乐壮儿童成长奶粉808克</div>
+      <div style="font-size:11px;color:var(--text-light);margin-top:4px">2026-05-04 09:00</div>
+    </div>
+  </div>
+
+  <!-- 积分码补码 -->
+  <div style="margin-top:12px">
+    <div style="font-size:13px;color:var(--primary);font-weight:600;cursor:pointer;text-align:center;padding:10px" onclick="toggleReplacement()">
+      <i class="fas fa-plus-circle"></i> 积分码补码
+    </div>
+    <div id="replacementSection" style="display:none;background:var(--surface);border-radius:12px;padding:16px;box-shadow:var(--shadow);margin-top:4px">
+      <div style="font-size:13px;color:var(--text-secondary);margin-bottom:10px">用于客户桶底码/内码撕坏时补发积分码</div>
+      <div style="margin-bottom:10px">
+        <label style="font-size:12px;color:var(--text-secondary);display:block;margin-bottom:4px">桶底码（必填）</label>
+        <input type="text" placeholder="输入桶底码" style="width:100%;padding:10px 12px;border:1.5px solid var(--border);border-radius:8px;font-size:14px;outline:none">
+      </div>
+      <div style="margin-bottom:12px">
+        <label style="font-size:12px;color:var(--text-secondary);display:block;margin-bottom:4px">内码（必填）</label>
+        <input type="text" placeholder="输入内码" style="width:100%;padding:10px 12px;border:1.5px solid var(--border);border-radius:8px;font-size:14px;outline:none">
+      </div>
+      <button onclick="this.textContent='已生成';this.style.background='var(--text-light)'" style="width:100%;padding:12px;background:var(--primary);color:#fff;border:none;border-radius:10px;font-size:15px;font-weight:600;cursor:pointer">生成积分码</button>
+    </div>
+  </div>
+</div>
+
+<script>
+function doQuery() {
+  document.getElementById('emptyState').style.display = 'none';
+  document.getElementById('queryResults').style.display = 'block';
+}
+function toggleReplacement() {
+  const el = document.getElementById('replacementSection');
+  el.style.display = el.style.display === 'none' ? 'block' : 'none';
+}
+</script>

@@ -1,0 +1,91 @@
+<div style="padding:16px">
+  <div style="background:var(--surface);border-radius:12px;padding:14px 16px;box-shadow:var(--shadow);margin-bottom:12px">
+    <div style="display:flex;gap:6px;align-items:center;flex-wrap:wrap">
+      <select style="padding:8px 10px;border:1.5px solid var(--border);border-radius:8px;font-size:13px;outline:none;background:var(--surface);flex:1;min-width:80px">
+        <option>浙江省</option>
+      </select>
+      <select style="padding:8px 10px;border:1.5px solid var(--border);border-radius:8px;font-size:13px;outline:none;background:var(--surface);flex:1;min-width:80px">
+        <option>全部市</option>
+      </select>
+      <button class="btn primary" style="padding:8px 16px;font-size:13px" onclick="this.textContent='已搜索'">立即搜索</button>
+    </div>
+  </div>
+
+  <div id="areaTable">
+    <div style="display:grid;grid-template-columns:1.2fr 0.8fr 0.8fr 0.8fr 1fr 1fr;gap:0;background:var(--surface);border-radius:12px 12px 0 0;overflow:hidden;box-shadow:var(--shadow);font-size:12px;font-weight:600;color:var(--text-secondary);padding:10px 12px;border-bottom:1px solid var(--border)">
+      <span>区域名称</span><span style="text-align:center">人口(万)</span><span style="text-align:center">饱和(箱)</span><span style="text-align:center">客户数</span><span style="text-align:center">潜在客户</span><span style="text-align:center">开发中</span>
+    </div>
+    <div style="background:var(--surface);box-shadow:var(--shadow);border-radius:0 0 12px 12px;overflow:hidden">
+      <div style="display:grid;grid-template-columns:1.2fr 0.8fr 0.8fr 0.8fr 1fr 1fr;gap:0;padding:12px;border-bottom:1px solid var(--border);font-size:13px;align-items:center">
+        <span style="color:var(--primary);font-weight:500;cursor:pointer" onclick="drillDown('杭州市')">杭州市</span>
+        <span style="text-align:center">120</span>
+        <span style="text-align:center">8,400</span>
+        <span style="text-align:center">120</span>
+        <span style="text-align:center;color:var(--primary);cursor:pointer" onclick="navigateTo('potential-list')">45</span>
+        <span style="text-align:center;color:var(--primary);cursor:pointer" onclick="navigateTo('potential-list')">12</span>
+      </div>
+      <div style="display:grid;grid-template-columns:1.2fr 0.8fr 0.8fr 0.8fr 1fr 1fr;gap:0;padding:12px;border-bottom:1px solid var(--border);font-size:13px;align-items:center">
+        <span style="color:var(--primary);font-weight:500;cursor:pointer" onclick="drillDown('宁波市')">宁波市</span>
+        <span style="text-align:center">95</span>
+        <span style="text-align:center">6,650</span>
+        <span style="text-align:center">85</span>
+        <span style="text-align:center;color:var(--primary);cursor:pointer" onclick="navigateTo('potential-list')">32</span>
+        <span style="text-align:center;color:var(--primary);cursor:pointer" onclick="navigateTo('potential-list')">8</span>
+      </div>
+      <div style="display:grid;grid-template-columns:1.2fr 0.8fr 0.8fr 0.8fr 1fr 1fr;gap:0;padding:12px;border-bottom:1px solid var(--border);font-size:13px;align-items:center">
+        <span style="color:var(--primary);font-weight:500;cursor:pointer" onclick="drillDown('温州市')">温州市</span>
+        <span style="text-align:center">80</span>
+        <span style="text-align:center">5,600</span>
+        <span style="text-align:center">65</span>
+        <span style="text-align:center;color:var(--primary);cursor:pointer" onclick="navigateTo('potential-list')">28</span>
+        <span style="text-align:center;color:var(--primary);cursor:pointer" onclick="navigateTo('potential-list')">5</span>
+      </div>
+      <div style="display:grid;grid-template-columns:1.2fr 0.8fr 0.8fr 0.8fr 1fr 1fr;gap:0;padding:12px;font-size:13px;font-weight:600;align-items:center;background:var(--bg)">
+        <span>合计</span>
+        <span style="text-align:center">295</span>
+        <span style="text-align:center">20,650</span>
+        <span style="text-align:center">270</span>
+        <span style="text-align:center">105</span>
+        <span style="text-align:center">25</span>
+      </div>
+    </div>
+  </div>
+
+  <!-- Drill-down view (hidden) -->
+  <div id="drillView" style="display:none">
+    <div style="display:flex;align-items:center;gap:8px;margin-bottom:12px">
+      <span style="cursor:pointer;color:var(--primary);font-size:14px" onclick="backToProvince()"><i class="fas fa-arrow-left"></i> 返回</span>
+      <span style="font-size:16px;font-weight:600;color:var(--text)" id="drillTitle">杭州市</span>
+    </div>
+    <div style="background:var(--surface);border-radius:12px;overflow:hidden;box-shadow:var(--shadow)">
+      <div style="display:grid;grid-template-columns:1.2fr 0.8fr 0.8fr 0.8fr 1fr 1fr;gap:0;padding:10px 12px;border-bottom:1px solid var(--border);font-size:12px;font-weight:600;color:var(--text-secondary)">
+        <span>区域名称</span><span style="text-align:center">人口(万)</span><span style="text-align:center">饱和(箱)</span><span style="text-align:center">客户数</span><span style="text-align:center">潜在客户</span><span style="text-align:center">开发中</span>
+      </div>
+      <div style="display:grid;grid-template-columns:1.2fr 0.8fr 0.8fr 0.8fr 1fr 1fr;gap:0;padding:12px;border-bottom:1px solid var(--border);font-size:13px;align-items:center">
+        <span>西湖区</span><span style="text-align:center">45</span><span style="text-align:center">3,150</span><span style="text-align:center">48</span>
+        <span style="text-align:center;color:var(--primary);cursor:pointer" onclick="navigateTo('potential-list')">18</span>
+        <span style="text-align:center;color:var(--primary);cursor:pointer" onclick="navigateTo('potential-list')">5</span>
+      </div>
+      <div style="display:grid;grid-template-columns:1.2fr 0.8fr 0.8fr 0.8fr 1fr 1fr;gap:0;padding:12px;border-bottom:1px solid var(--border);font-size:13px;align-items:center">
+        <span>拱墅区</span><span style="text-align:center">38</span><span style="text-align:center">2,660</span><span style="text-align:center">35</span>
+        <span style="text-align:center;color:var(--primary);cursor:pointer" onclick="navigateTo('potential-list')">12</span>
+        <span style="text-align:center;color:var(--primary);cursor:pointer" onclick="navigateTo('potential-list')">3</span>
+      </div>
+      <div style="display:grid;grid-template-columns:1.2fr 0.8fr 0.8fr 0.8fr 1fr 1fr;gap:0;padding:12px;font-size:13px;font-weight:600;align-items:center;background:var(--bg)">
+        <span>合计</span><span style="text-align:center">83</span><span style="text-align:center">5,810</span><span style="text-align:center">83</span><span style="text-align:center">30</span><span style="text-align:center">8</span>
+      </div>
+    </div>
+  </div>
+</div>
+
+<script>
+function drillDown(name) {
+  document.getElementById('areaTable').style.display = 'none';
+  document.getElementById('drillTitle').textContent = name;
+  document.getElementById('drillView').style.display = 'block';
+}
+function backToProvince() {
+  document.getElementById('drillView').style.display = 'none';
+  document.getElementById('areaTable').style.display = 'block';
+}
+</script>

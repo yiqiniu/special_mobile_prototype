@@ -1,0 +1,179 @@
+<!-- Status Header -->
+<div class="status-header" style="margin-top:8px;background:linear-gradient(135deg,#fff3e0,#ffe0b2)">
+  <div class="icon" style="background:var(--orange)"><i class="fas fa-clock"></i></div>
+  <div class="info">
+    <div class="main" style="color:#e65100">待审核</div>
+    <div class="sub" style="color:#bf360c">倍耀香 · 授权申请 · 李芳</div>
+  </div>
+</div>
+
+<!-- Authorization Info -->
+<div class="detail-section">
+  <h4><i class="fas fa-file-signature"></i> 授权信息</h4>
+  <div class="row"><span class="label">授权品牌</span><span class="value">倍耀香</span></div>
+  <div class="row"><span class="label">授权手机号</span><span class="value">138****5678</span></div>
+  <div class="row"><span class="label">客户来源</span><span class="value">门店推荐</span></div>
+  <div class="row"><span class="label">门店名称</span><span class="value">幸福母婴店</span></div>
+  <div class="row"><span class="label">客户姓名</span><span class="value">李芳</span></div>
+  <div class="row"><span class="label">申请时间</span><span class="value">2026-05-04 09:30</span></div>
+  <div class="row"><span class="label">申请备注</span><span class="value" style="font-size:12px">经营2年，月销良好，信誉优良</span></div>
+</div>
+
+<!-- Qualification Images -->
+<div class="detail-section">
+  <h4><i class="fas fa-image"></i> 资质图片</h4>
+  <div class="upload-grid">
+    <div class="upload-box" style="border-style:solid;border-color:var(--green)">
+      <i class="fas fa-check-circle" style="color:var(--green);font-size:24px"></i>
+      <span class="label">营业执照</span>
+    </div>
+    <div class="upload-box" style="border-style:solid;border-color:var(--green)">
+      <i class="fas fa-check-circle" style="color:var(--green);font-size:24px"></i>
+      <span class="label">门头照</span>
+    </div>
+    <div class="upload-box" style="border-style:solid;border-color:var(--green)">
+      <i class="fas fa-check-circle" style="color:var(--green);font-size:24px"></i>
+      <span class="label">店内照</span>
+    </div>
+    <div class="upload-box" style="border-style:solid;border-color:var(--green)">
+      <i class="fas fa-check-circle" style="color:var(--green);font-size:24px"></i>
+      <span class="label">承诺书</span>
+    </div>
+  </div>
+</div>
+
+<!-- Authorization Address -->
+<div class="detail-section">
+  <h4><i class="fas fa-map-marker-alt"></i> 授权地址</h4>
+  <div style="font-size:14px;color:var(--text);padding:4px 0 8px">
+    浙江省杭州市西湖区文三路街道XX路88号
+  </div>
+  <div class="map-placeholder" style="height:120px">
+    <i class="fas fa-map-marked-alt" style="font-size:28px"></i>
+    <span style="font-size:13px">地图预览区域</span>
+  </div>
+</div>
+
+<!-- Existing Authorizations -->
+<div class="detail-section">
+  <h4><i class="fas fa-history"></i> 已授权记录</h4>
+  <div style="padding:4px 0">
+    <div style="display:flex;justify-content:space-between;padding:8px 0;font-size:13px;border-bottom:1px solid var(--border)">
+      <span><span style="font-weight:500">倍耀香</span> · 拱墅区莫干山路100号</span>
+      <span style="font-size:11px;color:var(--green);font-weight:600">已授权</span>
+    </div>
+    <div style="display:flex;justify-content:space-between;padding:8px 0;font-size:13px">
+      <span><span style="font-weight:500">倍乐壮</span> · 西湖区学院路50号</span>
+      <span style="font-size:11px;color:var(--green);font-weight:600">已授权</span>
+    </div>
+  </div>
+</div>
+
+<!-- Tab: Audit Log (审核记录) -->
+<div class="detail-section" id="auditLogSection">
+  <h4><i class="fas fa-clipboard-check"></i> 审核记录</h4>
+  <div style="padding:4px 0">
+    <div style="display:flex;justify-content:space-between;padding:6px 0;font-size:12px;color:var(--text-light)">
+      <span>暂无审核记录</span>
+    </div>
+  </div>
+</div>
+
+<!-- Bottom Action Buttons -->
+<div class="bottom-actions" style="position:fixed;bottom:0;left:0;right:0;z-index:10;max-width:390px;margin:0 auto;background:var(--surface);padding:12px 16px;border-top:1px solid var(--border)">
+  <button class="btn danger" onclick="showRejectDialog()" style="flex:1;padding:14px;border-radius:10px;font-size:15px;font-weight:600;cursor:pointer;border:none;background:var(--red);color:#fff">
+    <i class="fas fa-times"></i> 驳回
+  </button>
+  <button class="btn primary" onclick="showPassConfirm()" style="flex:2;padding:14px;border-radius:10px;font-size:15px;font-weight:600;cursor:pointer;border:none;background:var(--primary);color:#fff">
+    <i class="fas fa-check"></i> 审核通过
+  </button>
+</div>
+
+<!-- Confirm Pass Dialog -->
+<div id="passOverlay" style="display:none;position:fixed;top:0;left:0;right:0;bottom:0;background:rgba(0,0,0,.5);z-index:20;max-width:390px;margin:0 auto"
+     onclick="closePassConfirm(event)">
+  <div style="position:absolute;bottom:0;left:0;right:0;background:var(--surface);border-radius:20px 20px 0 0;padding:20px 16px;padding-bottom:30px"
+       onclick="event.stopPropagation()">
+    <div style="text-align:center;margin-bottom:16px">
+      <div style="font-size:18px;font-weight:700;color:var(--text)">确认审核通过</div>
+      <div style="font-size:13px;color:var(--text-light);margin-top:4px">审核通过后进入二审流程</div>
+    </div>
+    
+    <div class="form-group" style="box-shadow:none;padding:0;margin-bottom:0">
+      <label>授权地址确认</label>
+      <div style="font-size:14px;color:var(--text);padding:6px 0">浙江省杭州市西湖区文三路街道XX路88号</div>
+    </div>
+    
+    <div class="form-group" style="box-shadow:none;padding:0;margin-bottom:16px">
+      <label>区域编码</label>
+      <input type="text" class="form-input" value="330106" placeholder="区域编码">
+    </div>
+
+    <div style="display:flex;gap:10px">
+      <button onclick="closePassConfirm()" style="flex:1;padding:14px;border-radius:10px;font-size:15px;font-weight:600;cursor:pointer;border:1.5px solid var(--border);background:transparent;color:var(--text-secondary)">
+        取消
+      </button>
+      <button onclick="this.innerHTML='已提交二审';this.style.background='var(--text-light)';this.disabled=true;setTimeout(goBack,1200)" style="flex:2;padding:14px;border-radius:10px;font-size:15px;font-weight:600;cursor:pointer;border:none;background:var(--primary);color:#fff">
+        <i class="fas fa-check"></i> 确认通过
+      </button>
+    </div>
+  </div>
+</div>
+
+<!-- Reject Dialog -->
+<div id="rejectOverlay" style="display:none;position:fixed;top:0;left:0;right:0;bottom:0;background:rgba(0,0,0,.5);z-index:20;max-width:390px;margin:0 auto"
+     onclick="closeRejectDialog(event)">
+  <div style="position:absolute;bottom:0;left:0;right:0;background:var(--surface);border-radius:20px 20px 0 0;padding:20px 16px;padding-bottom:30px"
+       onclick="event.stopPropagation()">
+    <div style="text-align:center;margin-bottom:16px">
+      <div style="font-size:18px;font-weight:700;color:var(--red)">驳回申请</div>
+      <div style="font-size:13px;color:var(--text-light);margin-top:4px">请填写驳回原因</div>
+    </div>
+
+    <div class="form-group" style="box-shadow:none;padding:0;margin-bottom:16px">
+      <label>驳回原因 <span style="color:var(--red)">*</span></label>
+      <div style="display:flex;gap:6px;flex-wrap:wrap;margin-bottom:8px">
+        <span style="padding:6px 12px;background:#ffebee;color:var(--red);border-radius:6px;font-size:12px;cursor:pointer" onclick="setRejectReason(this,'资质不全')">资质不全</span>
+        <span style="padding:6px 12px;background:var(--bg);color:var(--text-secondary);border-radius:6px;font-size:12px;cursor:pointer" onclick="setRejectReason(this,'地址冲突')">地址冲突</span>
+        <span style="padding:6px 12px;background:var(--bg);color:var(--text-secondary);border-radius:6px;font-size:12px;cursor:pointer" onclick="setRejectReason(this,'信息不符')">信息不符</span>
+      </div>
+      <textarea id="rejectReason" class="form-input" placeholder="请详细描述驳回原因..."
+                style="width:100%;padding:12px 0;border:none;border-bottom:1.5px solid var(--border);font-size:14px;outline:none;background:transparent;resize:vertical;min-height:60px"></textarea>
+    </div>
+
+    <div style="display:flex;gap:10px">
+      <button onclick="closeRejectDialog()" style="flex:1;padding:14px;border-radius:10px;font-size:15px;font-weight:600;cursor:pointer;border:1.5px solid var(--border);background:transparent;color:var(--text-secondary)">
+        取消
+      </button>
+      <button onclick="this.innerHTML='已驳回';this.style.background='var(--text-light)';this.disabled=true;setTimeout(goBack,1200)" style="flex:2;padding:14px;border-radius:10px;font-size:15px;font-weight:600;cursor:pointer;border:none;background:var(--red);color:#fff">
+        <i class="fas fa-times"></i> 确认驳回
+      </button>
+    </div>
+  </div>
+</div>
+
+<script>
+function showPassConfirm() {
+  document.getElementById('passOverlay').style.display = 'block';
+}
+function closePassConfirm(e) {
+  if (e && e.target !== e.currentTarget) return;
+  document.getElementById('passOverlay').style.display = 'none';
+}
+function showRejectDialog() {
+  document.getElementById('rejectOverlay').style.display = 'block';
+}
+function closeRejectDialog(e) {
+  if (e && e.target !== e.currentTarget) return;
+  document.getElementById('rejectOverlay').style.display = 'none';
+}
+function setRejectReason(el, reason) {
+  document.querySelectorAll('#rejectOverlay div[style*="flex-wrap:wrap"] span').forEach(function(s) {
+    s.style.background = 'var(--bg)';
+    s.style.color = 'var(--text-secondary)';
+  });
+  el.style.background = '#ffebee';
+  el.style.color = 'var(--red)';
+  document.getElementById('rejectReason').value = reason;
+}
+</script>

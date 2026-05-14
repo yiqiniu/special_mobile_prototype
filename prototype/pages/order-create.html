@@ -36,65 +36,78 @@
       </div>
     </div>
     <div class="search-result-tags" style="margin-top:8px;display:none">
-      <div style="display:flex;gap:4px;flex-wrap:wrap">
-        <span style="font-size:11px;padding:2px 8px;background:#e3f2fd;color:var(--primary);border-radius:4px">倍耀香授权</span>
-        <span style="font-size:11px;padding:2px 8px;background:#e3f2fd;color:var(--primary);border-radius:4px">倍乐壮授权</span>
-        <span style="font-size:11px;color:var(--text-light)">可用额度: ¥50,000</span>
-      </div>
+      <div style="font-size:12px;color:var(--green);font-weight:500"><i class="fas fa-check-circle"></i> 已选择: <span class="selected-customer-name">幸福母婴店</span></div>
     </div>
   </div>
 
   <!-- ===== 成交人 ===== -->
-  <div class="form-group">
+  <div class="form-group" style="position:relative">
     <label>🤝 成交人</label>
-    <div style="display:flex;gap:6px;flex-wrap:wrap">
-      <div style="padding:8px 14px;border-radius:8px;border:1.5px solid var(--primary);background:#e3f2fd;font-size:13px;font-weight:500;display:flex;align-items:center;gap:6px">
-        <i class="fas fa-check-circle" style="color:var(--primary);font-size:12px"></i>
-        <span>王磊</span>
-        <span style="font-size:11px;color:var(--text-light);font-weight:400">市场部</span>
-      </div>
-      <div style="padding:8px 14px;border-radius:8px;border:1px solid var(--border);font-size:13px">陈芳 · 市场部</div>
-      <div style="padding:8px 14px;border-radius:8px;border:1px solid var(--border);font-size:13px">赵刚 · 市场部</div>
+    <div class="select-row" onclick="toggleSel('staffDrop')">
+      <span class="value" id="staffName">王磊</span>
+      <i class="fas fa-chevron-down" style="color:var(--text-light);font-size:10px"></i>
     </div>
-    <div style="margin-top:6px;font-size:12px;color:var(--text-light)">
-      <i class="fas fa-info-circle"></i> 仅显示市场部人员（无录单权限）
+    <div id="staffDrop" style="display:none;position:absolute;top:100%;left:0;right:0;background:var(--surface);border-radius:10px;box-shadow:0 8px 20px rgba(0,0,0,.12);z-index:10;overflow:hidden">
+      <div style="padding:12px 14px;cursor:pointer;background:#e3f2fd" onclick="pickStaff('王磊','市场部')">王磊 <span style="float:right;color:var(--text-light);font-size:12px">市场部</span></div>
+      <div style="padding:12px 14px;cursor:pointer;border-top:1px solid var(--border)" onclick="pickStaff('张明','销售部')">张明 <span style="float:right;color:var(--text-light);font-size:12px">销售部</span></div>
+      <div style="padding:12px 14px;cursor:pointer;border-top:1px solid var(--border)" onclick="pickStaff('陈红','客服部')">陈红 <span style="float:right;color:var(--text-light);font-size:12px">客服部</span></div>
+      <div style="padding:12px 14px;cursor:pointer;border-top:1px solid var(--border)" onclick="pickStaff('赵经理','大客户部')">赵经理 <span style="float:right;color:var(--text-light);font-size:12px">大客户部</span></div>
     </div>
   </div>
 
   <!-- ===== 收货信息 ===== -->
   <div class="form-group">
     <label>📍 收货信息</label>
+    <div style="margin-bottom:10px">
+      <label style="font-size:12px;color:var(--text-secondary);margin-bottom:4px;display:block">选择已有地址</label>
+      <div style="position:relative">
+        <div class="select-row" onclick="toggleSel('addrDrop')">
+          <span class="value" id="curAddr">西湖区文三路88号（默认）</span>
+          <i class="fas fa-chevron-down" style="color:var(--text-light);font-size:10px"></i>
+        </div>
+        <div id="addrDrop" style="display:none;position:absolute;top:100%;left:0;right:0;background:var(--surface);border-radius:10px;box-shadow:0 8px 20px rgba(0,0,0,.12);z-index:10;overflow:hidden">
+          <div style="padding:12px 14px;cursor:pointer;background:#e3f2fd" onclick="pickAddr('西湖区文三路88号（默认）','李芳','138****5678')">西湖区文三路88号 <span style="float:right;color:var(--text-light);font-size:12px">李芳 138****5678</span></div>
+          <div style="padding:12px 14px;cursor:pointer;border-top:1px solid var(--border)" onclick="pickAddr('拱墅区莫干山路100号','王芳','139****1234')">拱墅区莫干山路100号 <span style="float:right;color:var(--text-light);font-size:12px">王芳 139****1234</span></div>
+          <div style="padding:12px 14px;cursor:pointer;border-top:1px solid var(--border)" onclick="pickAddr('滨江区江南大道66号','赵丽','137****9876')">滨江区江南大道66号 <span style="float:right;color:var(--text-light);font-size:12px">赵丽 137****9876</span></div>
+        </div>
+      </div>
+    </div>
     <div style="display:flex;gap:6px;margin-bottom:10px">
-      <div class="select-row" style="flex:1;padding:10px 0" onclick="alert('选择省')">
-        <span class="value" style="font-size:14px">浙江省</span>
-        <i class="fas fa-chevron-down" style="color:var(--text-light);font-size:10px"></i>
-      </div>
-      <div class="select-row" style="flex:1;padding:10px 0" onclick="alert('选择市')">
-        <span class="value" style="font-size:14px">杭州市</span>
-        <i class="fas fa-chevron-down" style="color:var(--text-light);font-size:10px"></i>
-      </div>
-      <div class="select-row" style="flex:1;padding:10px 0" onclick="alert('选择区')">
-        <span class="value" style="font-size:14px">西湖区</span>
-        <i class="fas fa-chevron-down" style="color:var(--text-light);font-size:10px"></i>
-      </div>
-    </div>
-    <div style="margin-bottom:8px">
-      <label style="font-size:12px;color:var(--text-secondary);margin-bottom:4px;display:flex;justify-content:space-between;align-items:center">
-        <span>客户已有地址</span>
-        <span style="color:var(--primary);font-size:12px;font-weight:500;cursor:pointer" onclick="alert('新增地址表单')">+ 新增地址</span>
-      </label>
-      <div style="display:flex;gap:6px;flex-wrap:wrap">
-        <div style="padding:6px 12px;border-radius:6px;border:1.5px solid var(--primary);background:#e3f2fd;font-size:13px;display:flex;align-items:center;gap:6px">
-          <i class="fas fa-check-circle" style="color:var(--primary);font-size:12px"></i>
-          <span>西湖区文三路88号</span>
-          <span style="font-size:10px;color:var(--text-light)">（默认）</span>
+      <div style="flex:1;position:relative">
+        <div class="select-row" style="padding:10px 0" onclick="toggleSel('provDrop')">
+          <span class="value" id="curProv" style="font-size:14px">浙江省</span>
+          <i class="fas fa-chevron-down" style="color:var(--text-light);font-size:10px"></i>
         </div>
-        <div style="padding:6px 12px;border-radius:6px;border:1px solid var(--border);font-size:13px">
-          拱墅区莫干山路100号
+        <div id="provDrop" style="display:none;position:absolute;top:100%;left:0;right:0;background:var(--surface);border-radius:10px;box-shadow:0 8px 20px rgba(0,0,0,.12);z-index:10;overflow:hidden">
+          <div style="padding:10px 14px;cursor:pointer;background:#e3f2fd" onclick="pickRegion('curProv','provDrop','浙江省')">浙江省</div>
+          <div style="padding:10px 14px;cursor:pointer;border-top:1px solid var(--border)" onclick="pickRegion('curProv','provDrop','江苏省')">江苏省</div>
+          <div style="padding:10px 14px;cursor:pointer;border-top:1px solid var(--border)" onclick="pickRegion('curProv','provDrop','上海市')">上海市</div>
         </div>
       </div>
+      <div style="flex:1;position:relative">
+        <div class="select-row" style="padding:10px 0" onclick="toggleSel('cityDrop')">
+          <span class="value" id="curCity" style="font-size:14px">杭州市</span>
+          <i class="fas fa-chevron-down" style="color:var(--text-light);font-size:10px"></i>
+        </div>
+        <div id="cityDrop" style="display:none;position:absolute;top:100%;left:0;right:0;background:var(--surface);border-radius:10px;box-shadow:0 8px 20px rgba(0,0,0,.12);z-index:10;overflow:hidden">
+          <div style="padding:10px 14px;cursor:pointer;background:#e3f2fd" onclick="pickRegion('curCity','cityDrop','杭州市')">杭州市</div>
+          <div style="padding:10px 14px;cursor:pointer;border-top:1px solid var(--border)" onclick="pickRegion('curCity','cityDrop','宁波市')">宁波市</div>
+          <div style="padding:10px 14px;cursor:pointer;border-top:1px solid var(--border)" onclick="pickRegion('curCity','cityDrop','温州市')">温州市</div>
+        </div>
+      </div>
+      <div style="flex:1;position:relative">
+        <div class="select-row" style="padding:10px 0" onclick="toggleSel('distDrop')">
+          <span class="value" id="curDist" style="font-size:14px">西湖区</span>
+          <i class="fas fa-chevron-down" style="color:var(--text-light);font-size:10px"></i>
+        </div>
+        <div id="distDrop" style="display:none;position:absolute;top:100%;left:0;right:0;background:var(--surface);border-radius:10px;box-shadow:0 8px 20px rgba(0,0,0,.12);z-index:10;overflow:hidden">
+          <div style="padding:10px 14px;cursor:pointer;background:#e3f2fd" onclick="pickRegion('curDist','distDrop','西湖区')">西湖区</div>
+          <div style="padding:10px 14px;cursor:pointer;border-top:1px solid var(--border)" onclick="pickRegion('curDist','distDrop','拱墅区')">拱墅区</div>
+          <div style="padding:10px 14px;cursor:pointer;border-top:1px solid var(--border)" onclick="pickRegion('curDist','distDrop','滨江区')">滨江区</div>
+        </div>
+      </div>
     </div>
-    <div style="display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:8px">
+    <div style="display:grid;grid-template-columns:1fr 1fr;gap:8px">
       <div>
         <label style="font-size:12px;color:var(--text-secondary);margin-bottom:2px;display:block">收货人</label>
         <input type="text" value="李芳" style="width:100%;padding:10px 0;border:none;border-bottom:1.5px solid var(--border);font-size:15px;outline:none;background:transparent">
@@ -107,6 +120,25 @@
     <div style="margin-top:8px">
       <label style="font-size:12px;color:var(--text-secondary);margin-bottom:2px;display:block">详细地址</label>
       <input type="text" value="文三路88号 幸福母婴店" style="width:100%;padding:10px 0;border:none;border-bottom:1.5px solid var(--border);font-size:15px;outline:none;background:transparent">
+    </div>
+    <div style="margin-top:8px;text-align:right">
+      <span style="color:var(--primary);font-size:12px;font-weight:500;cursor:pointer" onclick="this.parentElement.previousElementSibling.querySelector('input').focus()">✏️ 修改地址</span>
+    </div>
+  </div>
+
+  <!-- ===== 物流公司 ===== -->
+  <div class="form-group" style="position:relative">
+    <label>🚚 物流公司</label>
+    <div class="select-row" onclick="toggleSel('logisDrop')">
+      <span class="value" id="logisName">快递自动</span>
+      <i class="fas fa-chevron-down" style="color:var(--text-light);font-size:10px"></i>
+    </div>
+    <div id="logisDrop" style="display:none;position:absolute;top:100%;left:0;right:0;background:var(--surface);border-radius:10px;box-shadow:0 8px 20px rgba(0,0,0,.12);z-index:10;overflow:hidden">
+      <div style="padding:12px 14px;cursor:pointer;background:#e3f2fd" onclick="pickLogis('快递自动')">快递自动</div>
+      <div style="padding:12px 14px;cursor:pointer;border-top:1px solid var(--border)" onclick="pickLogis('顺丰速运')">顺丰速运</div>
+      <div style="padding:12px 14px;cursor:pointer;border-top:1px solid var(--border)" onclick="pickLogis('中通快递')">中通快递</div>
+      <div style="padding:12px 14px;cursor:pointer;border-top:1px solid var(--border)" onclick="pickLogis('圆通速递')">圆通速递</div>
+      <div style="padding:12px 14px;cursor:pointer;border-top:1px solid var(--border)" onclick="pickLogis('韵达快递')">韵达快递</div>
     </div>
   </div>
 
@@ -182,7 +214,7 @@
     </div>
 
     <div style="padding:10px 0 4px;text-align:center;border-top:1px dashed var(--border);margin-top:8px">
-      <span style="color:var(--primary);font-size:13px;font-weight:600;cursor:pointer"><i class="fas fa-plus"></i> 添加商品</span>
+      <span style="color:var(--text-light);font-size:12px;font-weight:400"><i class="fas fa-check"></i> 已展示全部可选商品</span>
     </div>
   </div>
 
@@ -240,43 +272,38 @@ function toggleUnit(el) {
 // ---- Confirmation Dialog ----
 function showOrderConfirm() {
   document.getElementById('orderConfirmOverlay').style.display = 'flex';
-  setTimeout(updatePaymentSummary, 50);
 }
 function hideOrderConfirm() {
   document.getElementById('orderConfirmOverlay').style.display = 'none';
 }
-function toggleBalanceConfirm() {
-  const checked = document.getElementById('useBalanceCheck').checked;
-  const row = document.getElementById('balanceRow');
-  const insufficient = document.getElementById('balanceInsufficient');
-  const total = 4300;
-  const maxBalance = 12500;
-  if (checked && maxBalance < total) {
-    document.getElementById('useBalanceCheck').checked = false;
-    insufficient.style.display = 'block';
-    row.style.opacity = '0.4';
-    document.getElementById('balanceAmount').disabled = true;
-    document.getElementById('balanceAmount').value = 0;
-    updatePaymentSummary();
-    return;
-  }
-  insufficient.style.display = 'none';
-  row.style.opacity = checked ? '1' : '0.4';
-  document.getElementById('balanceAmount').disabled = !checked;
-  if (!checked) document.getElementById('balanceAmount').value = 0;
-  updatePaymentSummary();
+function toggleSel(id) {
+  var d=document.getElementById(id);
+  if(!d)return;
+  d.style.display=d.style.display==='block'?'none':'block';
 }
-function updatePaymentSummary() {
-  const total = 4300;
-  const amt = parseFloat(document.getElementById('balanceAmount').value) || 0;
-  const maxB = 12500;
-  const used = Math.min(Math.max(amt, 0), total, maxB);
-  const final = total - used;
-  document.getElementById('balanceDeduction').textContent = '-¥' + used.toFixed(2);
-  const fp = document.getElementById('finalPayment');
-  fp.textContent = '¥' + (final < 0 ? 0 : final).toFixed(2);
-  fp.style.color = final <= 0 ? 'var(--green)' : 'var(--red)';
+function pickStaff(n,d) {
+  document.getElementById('staffName').textContent=n;
+  document.getElementById('staffDrop').style.display='none';
 }
+function pickAddr(a,c,t) {
+  document.getElementById('curAddr').textContent=a;
+  document.getElementById('addrDrop').style.display='none';
+}
+function pickRegion(id,dropId,v) {
+  document.getElementById(id).textContent=v;
+  document.getElementById(dropId).style.display='none';
+}
+function pickLogis(n) {
+  document.getElementById('logisName').textContent=n;
+  document.getElementById('logisDrop').style.display='none';
+}
+document.addEventListener('click',function(e){
+  if(!e.target.closest('[onclick*="toggleSel"]'))
+    ['staffDrop','addrDrop','provDrop','cityDrop','distDrop','logisDrop'].forEach(function(id){
+      var d=document.getElementById(id);
+      if(d)d.style.display='none';
+    });
+});
 </script>
 
 <!-- ====== 确认下单对话框 ====== -->
@@ -315,45 +342,21 @@ function updatePaymentSummary() {
     </div>
 
     <div class="detail-section" style="margin:0 0 12px">
-      <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:8px">
-        <label style="display:flex;align-items:center;gap:8px;cursor:pointer">
-          <input type="checkbox" id="useBalanceCheck" checked onchange="toggleBalanceConfirm()"
-                 style="width:18px;height:18px;accent-color:var(--primary)">
-          <span style="font-size:14px;font-weight:500">使用余额抵扣</span>
-        </label>
-        <span style="font-size:12px;color:var(--text-secondary)">余额 ¥12,500</span>
+      <div style="display:flex;justify-content:space-between;font-size:13px;padding:2px 0">
+        <span style="color:var(--text-secondary)">商品金额</span><span>¥4,500</span>
       </div>
-      <div id="balanceRow" style="display:flex;align-items:center;gap:8px;">
-        <span style="font-size:13px;color:var(--text-secondary);white-space:nowrap">抵扣</span>
-        <div style="flex:1;display:flex;align-items:center;border:1.5px solid var(--border);border-radius:8px;padding:0 10px">
-          <span style="color:var(--text-secondary);font-size:14px">¥</span>
-          <input type="number" id="balanceAmount" value="4300" max="12500"
-                 style="flex:1;padding:10px 4px;border:none;font-size:16px;font-weight:600;outline:none;background:transparent"
-                 oninput="updatePaymentSummary()">
-        </div>
-        <span style="font-size:12px;color:var(--primary);cursor:pointer;font-weight:500"
-              onclick="document.getElementById('balanceAmount').value='4300';updatePaymentSummary()">全额</span>
+      <div style="display:flex;justify-content:space-between;font-size:13px;padding:2px 0">
+        <span style="color:var(--text-secondary)">优惠</span><span style="color:var(--green)">-¥200</span>
       </div>
-      <div id="balanceInsufficient" style="display:none;margin-top:6px;font-size:12px;color:var(--red);padding:6px 10px;background:#fce4ec;border-radius:6px">
-        <i class="fas fa-exclamation-circle"></i> 客户余额不足，无法使用余额抵扣
+      <div style="display:flex;justify-content:space-between;font-size:13px;padding:2px 0">
+        <span style="color:var(--text-secondary)">余额抵扣</span><span style="color:var(--green);font-weight:600">-¥4,300</span>
       </div>
-      <div style="margin-top:8px;padding-top:8px;border-top:1px solid var(--border)">
-        <div style="display:flex;justify-content:space-between;font-size:13px;padding:2px 0">
-          <span style="color:var(--text-secondary)">商品金额</span><span>¥4,500</span>
-        </div>
-        <div style="display:flex;justify-content:space-between;font-size:13px;padding:2px 0">
-          <span style="color:var(--text-secondary)">优惠</span><span style="color:var(--green)">-¥200</span>
-        </div>
-        <div style="display:flex;justify-content:space-between;font-size:13px;padding:2px 0">
-          <span style="color:var(--text-secondary)">余额抵扣</span><span id="balanceDeduction" style="color:var(--green)">-¥4,300</span>
-        </div>
-        <div style="display:flex;justify-content:space-between;font-size:16px;font-weight:700;padding:4px 0;margin-top:4px;border-top:1px solid var(--border)">
-          <span>待付金额</span><span id="finalPayment" style="color:var(--green);font-size:18px">¥0.00</span>
-        </div>
+      <div style="display:flex;justify-content:space-between;font-size:16px;font-weight:700;padding:4px 0;margin-top:4px;border-top:1px solid var(--border)">
+        <span>待付金额</span><span style="color:var(--green);font-size:18px">¥0.00</span>
       </div>
     </div>
 
-    <button onclick="alert('保存成功！');hideOrderConfirm();navigateTo('order-pay')"
+    <button onclick="hideOrderConfirm();navigateTo('order-pay')"
             style="width:100%;padding:16px;background:var(--primary);color:#fff;border:none;border-radius:12px;font-size:17px;font-weight:600;cursor:pointer">
       确认保存
     </button>

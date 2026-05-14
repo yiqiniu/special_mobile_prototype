@@ -13,10 +13,26 @@
       <label>验证码</label>
       <div class="input-group">
         <input type="text" placeholder="请输入验证码">
-        <button class="code-btn" id="codeBtn">获取验证码</button>
+        <button class="code-btn" id="codeBtn" onclick="sendCode(this)">获取验证码</button>
       </div>
     </div>
     <button class="login-btn" onclick="navigateTo('workspace')">登 录</button>
     <p class="hint">上次登录: <strong>138****5678</strong></p>
   </div>
 </div>
+<script>
+function sendCode(btn) {
+  btn.disabled = true;
+  var sec = 60;
+  btn.textContent = sec + 's';
+  var t = setInterval(function(){
+    sec--;
+    btn.textContent = sec + 's';
+    if (sec <= 0) {
+      clearInterval(t);
+      btn.disabled = false;
+      btn.textContent = '重新获取';
+    }
+  }, 1000);
+}
+</script>

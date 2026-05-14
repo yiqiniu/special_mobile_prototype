@@ -1,0 +1,137 @@
+<!-- ========== Today Overview (Statistics) ========== -->
+<div style="padding-bottom:20px">
+
+  <!-- Auto-refresh indicator -->
+  <div style="display:flex;align-items:center;justify-content:center;gap:6px;padding:10px 16px 6px;font-size:12px;color:var(--text-light)">
+    <i class="fas fa-sync-alt" style="font-size:11px;animation:spin 2s linear infinite"></i>
+    <span>&#x1F504; 数据每10分钟自动刷新</span>
+  </div>
+  <style>@keyframes spin{from{transform:rotate(0deg)}to{transform:rotate(360deg)}}</style>
+
+  <!-- Core Metrics Card (Gradient Blue) -->
+  <div class="overview-card">
+    <div class="row">
+      <div class="stat"><div class="num">300</div><div class="label">订单数</div></div>
+      <div class="divider"></div>
+      <div class="stat">
+        <div class="num">233</div>
+        <div class="label">已完成订单</div>
+        <div style="font-size:10px;opacity:.7;margin-top:1px">(自营184)</div>
+      </div>
+      <div class="divider"></div>
+      <div class="stat"><div class="num">115</div><div class="label">活跃客户</div></div>
+    </div>
+  </div>
+
+  <!-- Comparison Section -->
+  <div style="padding:0 16px;margin-bottom:8px">
+    <div style="background:var(--surface);border-radius:16px;padding:16px;box-shadow:var(--shadow)">
+
+      <!-- Period Switcher -->
+      <div style="display:flex;gap:6px;margin-bottom:14px;flex-wrap:wrap">
+        <span class="period-btn" style="padding:5px 14px;border-radius:16px;font-size:12px;font-weight:600;cursor:pointer;background:var(--primary);color:#fff" onclick="switchPeriod(this)">昨天</span>
+        <span class="period-btn" style="padding:5px 14px;border-radius:16px;font-size:12px;font-weight:500;cursor:pointer;background:var(--bg);color:var(--text-secondary)" onclick="switchPeriod(this)">本周</span>
+        <span class="period-btn" style="padding:5px 14px;border-radius:16px;font-size:12px;font-weight:500;cursor:pointer;background:var(--bg);color:var(--text-secondary)" onclick="switchPeriod(this)">上周</span>
+        <span class="period-btn" style="padding:5px 14px;border-radius:16px;font-size:12px;font-weight:500;cursor:pointer;background:var(--bg);color:var(--text-secondary)" onclick="switchPeriod(this)">本月</span>
+        <span class="period-btn" style="padding:5px 14px;border-radius:16px;font-size:12px;font-weight:500;cursor:pointer;background:var(--bg);color:var(--text-secondary)" onclick="switchPeriod(this)">上月</span>
+      </div>
+
+      <!-- Comparison Data Cards -->
+      <div style="display:grid;grid-template-columns:1fr 1fr 1fr;gap:10px;text-align:center">
+        <div style="background:var(--bg);border-radius:10px;padding:10px 6px">
+          <div style="font-size:11px;color:var(--text-light)">订单</div>
+          <div style="font-size:20px;font-weight:700;color:var(--text);margin-top:2px">138</div>
+        </div>
+        <div style="background:var(--bg);border-radius:10px;padding:10px 6px">
+          <div style="font-size:11px;color:var(--text-light)">金额</div>
+          <div style="font-size:20px;font-weight:700;color:var(--red);margin-top:2px">&#165;200,604</div>
+        </div>
+        <div style="background:var(--bg);border-radius:10px;padding:10px 6px">
+          <div style="font-size:11px;color:var(--text-light)">主品</div>
+          <div style="font-size:20px;font-weight:700;color:var(--text);margin-top:2px">441</div>
+        </div>
+        <div style="background:var(--bg);border-radius:10px;padding:10px 6px">
+          <div style="font-size:11px;color:var(--text-light)">赠品</div>
+          <div style="font-size:20px;font-weight:700;color:var(--text);margin-top:2px">158</div>
+        </div>
+        <div style="background:var(--bg);border-radius:10px;padding:10px 6px">
+          <div style="font-size:11px;color:var(--text-light)">客户</div>
+          <div style="font-size:20px;font-weight:700;color:var(--text);margin-top:2px">97</div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Today's Products Section -->
+  <div class="section-header">
+    <h3><i class="fas fa-box-open" style="margin-right:4px"></i> 今日销售商品</h3>
+    <span class="more">今日 10:24 更新 <i class="fas fa-chevron-right" style="font-size:10px"></i></span>
+  </div>
+
+  <div style="padding:0 16px">
+    <div style="background:var(--surface);border-radius:16px;overflow:hidden;box-shadow:var(--shadow)">
+      <!-- Table Header -->
+      <div style="display:flex;padding:12px 16px;border-bottom:1px solid var(--border);font-size:12px;font-weight:600;color:var(--text-secondary)">
+        <span style="flex:1">商品名称</span>
+        <span style="width:70px;text-align:right">数量(听)</span>
+        <span style="width:80px;text-align:right">折合(箱)</span>
+      </div>
+
+      <!-- Product Rows -->
+      <div style="display:flex;padding:12px 16px;border-bottom:1px solid var(--border);font-size:13px;align-items:center">
+        <span style="flex:1;color:var(--text);font-weight:500">【新包】倍乐高儿童成长奶粉808克</span>
+        <span style="width:70px;text-align:right;font-weight:600">720听</span>
+        <span style="width:80px;text-align:right;color:var(--text-secondary)">120.00箱</span>
+      </div>
+      <div style="display:flex;padding:12px 16px;border-bottom:1px solid var(--border);font-size:13px;align-items:center">
+        <span style="flex:1;color:var(--text);font-weight:500">【新包】倍乐香儿童成长奶粉808克</span>
+        <span style="width:70px;text-align:right;font-weight:600">664听</span>
+        <span style="width:80px;text-align:right;color:var(--text-secondary)">110.67箱</span>
+      </div>
+      <div style="display:flex;padding:12px 16px;border-bottom:1px solid var(--border);font-size:13px;align-items:center">
+        <span style="flex:1;color:var(--text);font-weight:500">倍耀香铂金装儿童成长奶粉808克</span>
+        <span style="width:70px;text-align:right;font-weight:600">139听</span>
+        <span style="width:80px;text-align:right;color:var(--text-secondary)">23.17箱</span>
+      </div>
+      <div style="display:flex;padding:12px 16px;border-bottom:1px solid var(--border);font-size:13px;align-items:center">
+        <span style="flex:1;color:var(--text);font-weight:500">倍耀高铂金装儿童成长奶粉808克</span>
+        <span style="width:70px;text-align:right;font-weight:600">192听</span>
+        <span style="width:80px;text-align:right;color:var(--text-secondary)">32.00箱</span>
+      </div>
+      <div style="display:flex;padding:12px 16px;border-bottom:1px solid var(--border);font-size:13px;align-items:center">
+        <span style="flex:1;color:var(--text);font-weight:500">倍乐高儿童成长奶粉400克</span>
+        <span style="width:70px;text-align:right;font-weight:600">98听</span>
+        <span style="width:80px;text-align:right;color:var(--text-secondary)">16.33箱</span>
+      </div>
+      <div style="display:flex;padding:12px 16px;border-bottom:1px solid var(--border);font-size:13px;align-items:center">
+        <span style="flex:1;color:var(--text);font-weight:500">倍乐香儿童成长奶粉400克</span>
+        <span style="width:70px;text-align:right;font-weight:600">76听</span>
+        <span style="width:80px;text-align:right;color:var(--text-secondary)">12.67箱</span>
+      </div>
+      <div style="display:flex;padding:12px 16px;font-size:13px;align-items:center">
+        <span style="flex:1;color:var(--text);font-weight:500">倍耀香儿童成长奶粉400克</span>
+        <span style="width:70px;text-align:right;font-weight:600">45听</span>
+        <span style="width:80px;text-align:right;color:var(--text-secondary)">7.50箱</span>
+      </div>
+    </div>
+  </div>
+
+  <!-- Load More hint -->
+  <div style="text-align:center;padding:14px 16px;font-size:13px;color:var(--text-light)">
+    <i class="fas fa-chevron-down" style="margin-right:4px"></i> 共 12 种商品
+  </div>
+
+</div>
+
+<script>
+function switchPeriod(el) {
+  document.querySelectorAll('.period-btn').forEach(function(btn) {
+    btn.style.background = 'var(--bg)';
+    btn.style.color = 'var(--text-secondary)';
+    btn.style.fontWeight = '500';
+  });
+  el.style.background = 'var(--primary)';
+  el.style.color = '#fff';
+  el.style.fontWeight = '600';
+}
+</script>

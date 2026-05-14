@@ -6,6 +6,58 @@
   </div>
 </div>
 
+<!-- Filters -->
+<div style="padding:8px 16px;background:var(--surface);border-bottom:1px solid var(--border)">
+  <div style="display:flex;gap:6px;flex-wrap:wrap">
+    <div style="flex:1;min-width:70px;position:relative">
+      <div class="select-row" style="padding:8px 10px;border:1.5px solid var(--border);border-radius:8px;cursor:pointer" onclick="this.nextElementSibling.style.display='block'">
+        <span class="value" id="cfArea" style="font-size:12px">区域</span>
+        <i class="fas fa-chevron-down" style="color:var(--text-light);font-size:10px"></i>
+      </div>
+      <div style="display:none;position:absolute;top:100%;left:0;right:0;background:var(--surface);border-radius:8px;box-shadow:0 4px 12px rgba(0,0,0,.12);z-index:10;overflow:hidden">
+        <div style="padding:8px 12px;cursor:pointer;background:#e3f2fd;font-size:12px" onclick="this.parentElement.style.display='none';document.getElementById('cfArea').textContent='全部'">全部</div>
+        <div style="padding:8px 12px;cursor:pointer;border-top:1px solid var(--border);font-size:12px" onclick="this.parentElement.style.display='none';document.getElementById('cfArea').textContent='西湖区'">西湖区</div>
+        <div style="padding:8px 12px;cursor:pointer;border-top:1px solid var(--border);font-size:12px" onclick="this.parentElement.style.display='none';document.getElementById('cfArea').textContent='拱墅区'">拱墅区</div>
+        <div style="padding:8px 12px;cursor:pointer;border-top:1px solid var(--border);font-size:12px" onclick="this.parentElement.style.display='none';document.getElementById('cfArea').textContent='滨江区'">滨江区</div>
+      </div>
+    </div>
+    <div style="flex:1;min-width:70px;position:relative">
+      <div class="select-row" style="padding:8px 10px;border:1.5px solid var(--border);border-radius:8px;cursor:pointer" onclick="this.nextElementSibling.style.display='block'">
+        <span class="value" id="cfSrc" style="font-size:12px">来源</span>
+        <i class="fas fa-chevron-down" style="color:var(--text-light);font-size:10px"></i>
+      </div>
+      <div style="display:none;position:absolute;top:100%;left:0;right:0;background:var(--surface);border-radius:8px;box-shadow:0 4px 12px rgba(0,0,0,.12);z-index:10;overflow:hidden">
+        <div style="padding:8px 12px;cursor:pointer;background:#e3f2fd;font-size:12px" onclick="this.parentElement.style.display='none';document.getElementById('cfSrc').textContent='全部'">全部</div>
+        <div style="padding:8px 12px;cursor:pointer;border-top:1px solid var(--border);font-size:12px" onclick="this.parentElement.style.display='none';document.getElementById('cfSrc').textContent='业务员拜访'">业务员拜访</div>
+        <div style="padding:8px 12px;cursor:pointer;border-top:1px solid var(--border);font-size:12px" onclick="this.parentElement.style.display='none';document.getElementById('cfSrc').textContent='线上推广'">线上推广</div>
+        <div style="padding:8px 12px;cursor:pointer;border-top:1px solid var(--border);font-size:12px" onclick="this.parentElement.style.display='none';document.getElementById('cfSrc').textContent='门店推荐'">门店推荐</div>
+      </div>
+    </div>
+    <div style="flex:1;min-width:70px;position:relative">
+      <div class="select-row" style="padding:8px 10px;border:1.5px solid var(--border);border-radius:8px;cursor:pointer" onclick="this.nextElementSibling.style.display='block'">
+        <span class="value" id="cfType" style="font-size:12px">用户类型</span>
+        <i class="fas fa-chevron-down" style="color:var(--text-light);font-size:10px"></i>
+      </div>
+      <div style="display:none;position:absolute;top:100%;left:0;right:0;background:var(--surface);border-radius:8px;box-shadow:0 4px 12px rgba(0,0,0,.12);z-index:10;overflow:hidden">
+        <div style="padding:8px 12px;cursor:pointer;background:#e3f2fd;font-size:12px" onclick="this.parentElement.style.display='none';document.getElementById('cfType').textContent='全部'">全部</div>
+        <div style="padding:8px 12px;cursor:pointer;border-top:1px solid var(--border);font-size:12px" onclick="this.parentElement.style.display='none';document.getElementById('cfType').textContent='经销商'">经销商</div>
+        <div style="padding:8px 12px;cursor:pointer;border-top:1px solid var(--border);font-size:12px" onclick="this.parentElement.style.display='none';document.getElementById('cfType').textContent='门店'">门店</div>
+      </div>
+    </div>
+    <div style="flex:1;min-width:70px;position:relative">
+      <div class="select-row" style="padding:8px 10px;border:1.5px solid var(--border);border-radius:8px;cursor:pointer" onclick="this.nextElementSibling.style.display='block'">
+        <span class="value" id="cfTag" style="font-size:12px">标签</span>
+        <i class="fas fa-chevron-down" style="color:var(--text-light);font-size:10px"></i>
+      </div>
+      <div style="display:none;position:absolute;top:100%;left:0;right:0;background:var(--surface);border-radius:8px;box-shadow:0 4px 12px rgba(0,0,0,.12);z-index:10;overflow:hidden">
+        <div style="padding:8px 12px;cursor:pointer;background:#e3f2fd;font-size:12px" onclick="this.parentElement.style.display='none';document.getElementById('cfTag').textContent='全部'">全部</div>
+        <div style="padding:8px 12px;cursor:pointer;border-top:1px solid var(--border);font-size:12px" onclick="this.parentElement.style.display='none';document.getElementById('cfTag').textContent='重点客户'">重点客户</div>
+        <div style="padding:8px 12px;cursor:pointer;border-top:1px solid var(--border);font-size:12px" onclick="this.parentElement.style.display='none';document.getElementById('cfTag').textContent='新客户'">新客户</div>
+      </div>
+    </div>
+  </div>
+</div>
+
 <!-- Tabs -->
 <div class="tabs-scroll">
   <span class="tab-item active">全部 <span class="count">99</span></span>
@@ -18,38 +70,43 @@
   <div class="top">
     <div>
       <div class="name"><span class="status-dot active"></span>幸福母婴店</div>
-      <div class="tags">
-        <span class="tag">倍耀香</span>
-        <span class="tag orange">倍乐壮</span>
-      </div>
     </div>
     <span style="font-size:11px;color:var(--green);font-weight:500">启用</span>
   </div>
-  <div class="info">李芳 · 138****5678 · XX路XX号</div>
+  <div class="info">李芳 · 138****5678</div>
+  <div style="font-size:12px;color:var(--text-light);margin-top:2px"><i class="fas fa-map-marker-alt" style="font-size:10px"></i> 浙江省杭州市西湖区文三路88号</div>
+  <div style="display:flex;gap:16px;margin-top:6px;font-size:12px">
+    <span>余额: <strong style="color:var(--green)">¥12,500</strong></span>
+    <span>下单: <strong>24次</strong></span>
+  </div>
 </div>
 
 <div class="customer-card" onclick="navigateTo('customer-detail')">
   <div class="top">
     <div>
       <div class="name"><span class="status-dot active"></span>阳光宝贝</div>
-      <div class="tags">
-        <span class="tag">倍乐壮</span>
-      </div>
     </div>
     <span style="font-size:11px;color:var(--green);font-weight:500">启用</span>
   </div>
-  <div class="info">王芳 · 139****1234 · YY路88号</div>
+  <div class="info">王芳 · 139****1234</div>
+  <div style="font-size:12px;color:var(--text-light);margin-top:2px"><i class="fas fa-map-marker-alt" style="font-size:10px"></i> 浙江省杭州市拱墅区莫干山路100号</div>
+  <div style="display:flex;gap:16px;margin-top:6px;font-size:12px">
+    <span>余额: <strong style="color:var(--green)">¥500</strong></span>
+    <span>下单: <strong>3次</strong></span>
+  </div>
 </div>
 
 <div class="customer-card" onclick="navigateTo('customer-detail')">
   <div class="top">
     <div>
       <div class="name"><span class="status-dot inactive"></span>爱婴坊</div>
-      <div class="tags">
-        <span class="tag">倍乐高</span>
-      </div>
     </div>
     <span style="font-size:11px;color:var(--gray);font-weight:500">禁用</span>
   </div>
-  <div class="info">赵丽 · 137****9876 · AY路66号</div>
+  <div class="info">赵丽 · 137****9876</div>
+  <div style="font-size:12px;color:var(--text-light);margin-top:2px"><i class="fas fa-map-marker-alt" style="font-size:10px"></i> 浙江省杭州市西湖区XX路66号</div>
+  <div style="display:flex;gap:16px;margin-top:6px;font-size:12px">
+    <span>余额: <strong style="color:var(--green)">¥0</strong></span>
+    <span>下单: <strong>0次</strong></span>
+  </div>
 </div>

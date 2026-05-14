@@ -1,0 +1,284 @@
+<div id="codeManagePage" style="position:relative;min-height:100%">
+  <div style="padding:0;background:var(--surface);position:sticky;top:0;z-index:5">
+    <div id="codeTabBar" style="display:flex;border-bottom:1px solid var(--border)">
+      <div style="flex:1;text-align:center;padding:12px 0;font-size:14px;font-weight:600;color:var(--primary);border-bottom:2.5px solid var(--primary);cursor:pointer" onclick="switchSubTab(0)">商品批次</div>
+      <div style="flex:1;text-align:center;padding:12px 0;font-size:14px;font-weight:500;color:var(--text-secondary);border-bottom:2.5px solid transparent;cursor:pointer" onclick="switchSubTab(1)">箱码</div>
+      <div style="flex:1;text-align:center;padding:12px 0;font-size:14px;font-weight:500;color:var(--text-secondary);border-bottom:2.5px solid transparent;cursor:pointer" onclick="switchSubTab(2)">内码</div>
+    </div>
+  </div>
+
+  <div id="st-batch">
+    <div style="padding:10px 16px;background:var(--surface);border-bottom:1px solid var(--border)">
+      <div style="display:flex;gap:6px;align-items:center;flex-wrap:wrap">
+        <input type="text" placeholder="搜索批号/码序号..." style="flex:1;min-width:120px;padding:8px 10px;border:1.5px solid var(--border);border-radius:8px;font-size:13px;outline:none;background:var(--bg)">
+        <button class="btn primary" style="padding:8px 14px;font-size:12px">搜索</button>
+      </div>
+      <div style="display:flex;gap:8px;margin-top:8px;flex-wrap:wrap">
+        <span style="font-size:11px;padding:4px 10px;border-radius:999px;background:#e3f2fd;color:var(--primary)">共 99 个批次</span>
+        <span style="font-size:11px;padding:4px 10px;border-radius:999px;background:#fff3e0;color:var(--orange)">待维护 5 个</span>
+        <span style="font-size:11px;padding:4px 10px;border-radius:999px;background:#e8f5e9;color:var(--green)">已完成 80 个</span>
+      </div>
+    </div>
+    <div class="tabs-scroll">
+      <div class="tab-item active">全部 <span class="count">99</span></div>
+      <div class="tab-item">待生码 <span class="count">12</span></div>
+      <div class="tab-item">待维护 <span class="count">5</span></div>
+      <div class="tab-item">待上传 <span class="count">3</span></div>
+      <div class="tab-item">已完成 <span class="count">80</span></div>
+    </div>
+    <div style="padding:8px 16px 20px">
+      <div style="background:var(--surface);border-radius:12px;padding:14px 16px;box-shadow:var(--shadow);margin-bottom:10px">
+        <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:6px">
+          <span class="status-badge pending">待生码</span>
+          <span style="font-size:12px;color:var(--text-light)">2026-05-01 创建</span>
+        </div>
+        <div style="font-size:14px;font-weight:600;color:var(--text)">批号: 20260501</div>
+        <div style="font-size:12px;color:var(--text-secondary);margin-top:2px">ps000000137 | 【新包】倍乐高儿童成长奶粉808克</div>
+        <div style="display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:8px;font-size:12px;color:var(--text-secondary)">
+          <div>生产日期: <span style="color:var(--primary);cursor:pointer" onclick="openCodeBatchForm(0,'edit')">点击编辑</span></div>
+          <div>质检报告: <span style="color:var(--orange);cursor:pointer" onclick="alert('这里后续接上传质检报告')">未上传</span></div>
+          <div>总码数: 1,000</div>
+          <div>装箱: 166 箱</div>
+        </div>
+        <div style="display:flex;gap:8px;margin-top:10px;padding-top:8px;border-top:1px solid var(--border)">
+          <button class="btn primary" style="padding:4px 12px;font-size:12px" onclick="this.textContent='已生成';this.style.opacity='0.6'">生成</button>
+          <button class="btn outline" style="padding:4px 12px;font-size:12px" onclick="openCodeBatchForm(0,'edit')">编辑</button>
+          <button class="btn danger" style="padding:4px 12px;font-size:12px" onclick="this.closest('div').parentElement.style.opacity='0.45'">删除</button>
+        </div>
+      </div>
+
+      <div style="background:var(--surface);border-radius:12px;padding:14px 16px;box-shadow:var(--shadow);margin-bottom:10px">
+        <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:6px">
+          <span class="status-badge paid">已完成</span>
+          <span style="font-size:12px;color:var(--text-light)">2026-04-15 创建</span>
+        </div>
+        <div style="font-size:14px;font-weight:600;color:var(--text)">批号: 20260415</div>
+        <div style="font-size:12px;color:var(--text-secondary);margin-top:2px">ps000000141 | 【新包】倍乐壮儿童成长奶粉808克</div>
+        <div style="display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:8px;font-size:12px;color:var(--text-secondary)">
+          <div>生产日期: 2026-04-15</div>
+          <div>质检报告: ✅ 已上传</div>
+          <div>码范围: 10001 ~ 11000</div>
+          <div>总码数: 1,000</div>
+        </div>
+        <div style="display:flex;gap:8px;margin-top:10px;padding-top:8px;border-top:1px solid var(--border)">
+          <button class="btn primary" style="padding:4px 12px;font-size:12px" onclick="this.innerHTML='<i class=&quot;fas fa-check&quot;></i> 已下载'"><i class="fas fa-download"></i> 下载 CSV</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div id="st-box" style="display:none">
+    <div style="padding:10px 16px;background:var(--surface);border-bottom:1px solid var(--border)">
+      <div style="display:flex;gap:6px;align-items:center;flex-wrap:wrap">
+        <input type="text" placeholder="搜索批号/码序号..." style="flex:1;min-width:100px;padding:8px 10px;border:1.5px solid var(--border);border-radius:8px;font-size:13px;outline:none;background:var(--bg)">
+      </div>
+      <div style="display:flex;gap:8px;margin-top:8px">
+        <button class="btn primary" style="flex:1;padding:8px 14px;font-size:12px">立即搜索</button>
+        <button class="btn outline" style="flex:1;padding:8px 14px;font-size:12px" onclick="toggleInlineCodeForm(1,true)">新增箱码</button>
+      </div>
+    </div>
+    <div id="boxInlineForm" style="display:none;padding:12px 16px 0">
+      <div style="background:var(--surface);border-radius:14px;padding:16px;box-shadow:var(--shadow)">
+        <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:12px">
+          <div>
+            <div style="font-size:16px;font-weight:700;color:var(--text)">新增箱码</div>
+            <div style="font-size:12px;color:var(--text-light);margin-top:2px">APP 内直接录入，不走弹层</div>
+          </div>
+          <button onclick="toggleInlineCodeForm(1,false)" style="width:30px;height:30px;border:none;border-radius:50%;background:var(--bg);color:var(--text-secondary);cursor:pointer">
+            <i class="fas fa-times"></i>
+          </button>
+        </div>
+        <div style="display:grid;gap:12px">
+          <div>
+            <label style="display:block;font-size:12px;color:var(--text-secondary);margin-bottom:6px">数量（箱）</label>
+            <input id="boxFormAmount" type="number" value="300" style="width:100%;padding:12px;border:1.5px solid var(--border);border-radius:10px;font-size:14px;outline:none;background:var(--bg)">
+          </div>
+          <div>
+            <label style="display:block;font-size:12px;color:var(--text-secondary);margin-bottom:6px">备注</label>
+            <textarea id="boxFormMemo" style="width:100%;padding:12px;border:1.5px solid var(--border);border-radius:10px;font-size:14px;outline:none;background:var(--bg);min-height:72px;resize:vertical" placeholder="输入备注，例如：给华东大区补一批箱码">给华东大区补一批箱码</textarea>
+          </div>
+        </div>
+        <div style="display:flex;gap:10px;margin-top:14px">
+          <button class="btn outline" style="flex:1;padding:12px 14px;font-size:14px" onclick="toggleInlineCodeForm(1,false)">取消</button>
+          <button class="btn primary" style="flex:1;padding:12px 14px;font-size:14px" onclick="submitInlineCodeForm(1)">保存箱码</button>
+        </div>
+      </div>
+    </div>
+    <div style="padding:8px 16px 20px">
+      <div style="background:var(--surface);border-radius:12px;padding:14px 16px;box-shadow:var(--shadow);margin-bottom:10px">
+        <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:4px">
+          <span class="status-badge pending">待生成</span>
+          <span style="font-size:12px;color:var(--text-light)">2026-05-01 创建</span>
+        </div>
+        <div style="font-size:14px;font-weight:600;color:var(--text)">批号: BX20260501</div>
+        <div style="display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:8px;font-size:12px;color:var(--text-secondary)">
+          <div>生成数量: 500 箱</div>
+          <div>创建人: 张明</div>
+          <div>备注: 第一批箱码</div>
+          <div>状态说明: 等待生码</div>
+        </div>
+        <div style="display:flex;gap:8px;margin-top:10px;padding-top:8px;border-top:1px solid var(--border)">
+          <button class="btn primary" style="padding:4px 12px;font-size:12px" onclick="this.textContent='已生成'">生成</button>
+          <button class="btn outline" style="padding:4px 12px;font-size:12px" onclick="toggleInlineCodeForm(1,true)">编辑</button>
+          <button class="btn danger" style="padding:4px 12px;font-size:12px" onclick="this.closest('div').parentElement.style.opacity='0.45'">删除</button>
+        </div>
+      </div>
+
+      <div style="background:var(--surface);border-radius:12px;padding:14px 16px;box-shadow:var(--shadow)">
+        <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:4px">
+          <span class="status-badge paid">已完成</span>
+          <span style="font-size:12px;color:var(--text-light)">2026-04-15 创建</span>
+        </div>
+        <div style="font-size:14px;font-weight:600;color:var(--text)">批号: BX20260415</div>
+        <div style="display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:8px;font-size:12px;color:var(--text-secondary)">
+          <div>生成数量: 300 箱</div>
+          <div>码范围: BX0001 ~ BX0300</div>
+          <div>备注: -</div>
+          <div>文件状态: 可下载</div>
+        </div>
+        <div style="display:flex;gap:8px;margin-top:10px;padding-top:8px;border-top:1px solid var(--border)">
+          <button class="btn primary" style="padding:4px 12px;font-size:12px" onclick="this.innerHTML='<i class=&quot;fas fa-check&quot;></i> 已下载'"><i class="fas fa-download"></i> 下载 CSV</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div id="st-inner" style="display:none">
+    <div style="padding:10px 16px;background:var(--surface);border-bottom:1px solid var(--border)">
+      <div style="display:flex;gap:6px;align-items:center;flex-wrap:wrap">
+        <input type="text" placeholder="搜索批号/码序号..." style="flex:1;min-width:100px;padding:8px 10px;border:1.5px solid var(--border);border-radius:8px;font-size:13px;outline:none;background:var(--bg)">
+      </div>
+      <div style="display:flex;gap:8px;margin-top:8px">
+        <button class="btn primary" style="flex:1;padding:8px 14px;font-size:12px">立即搜索</button>
+        <button class="btn outline" style="flex:1;padding:8px 14px;font-size:12px" onclick="toggleInlineCodeForm(2,true)">新增内码</button>
+      </div>
+    </div>
+    <div id="innerInlineForm" style="display:none;padding:12px 16px 0">
+      <div style="background:var(--surface);border-radius:14px;padding:16px;box-shadow:var(--shadow)">
+        <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:12px">
+          <div>
+            <div style="font-size:16px;font-weight:700;color:var(--text)">新增内码</div>
+            <div style="font-size:12px;color:var(--text-light);margin-top:2px">现场只录数量和备注</div>
+          </div>
+          <button onclick="toggleInlineCodeForm(2,false)" style="width:30px;height:30px;border:none;border-radius:50%;background:var(--bg);color:var(--text-secondary);cursor:pointer">
+            <i class="fas fa-times"></i>
+          </button>
+        </div>
+        <div style="display:grid;gap:12px">
+          <div>
+            <label style="display:block;font-size:12px;color:var(--text-secondary);margin-bottom:6px">数量（个）</label>
+            <input id="innerFormAmount" type="number" value="2500" style="width:100%;padding:12px;border:1.5px solid var(--border);border-radius:10px;font-size:14px;outline:none;background:var(--bg)">
+          </div>
+          <div>
+            <label style="display:block;font-size:12px;color:var(--text-secondary);margin-bottom:6px">备注</label>
+            <textarea id="innerFormMemo" style="width:100%;padding:12px;border:1.5px solid var(--border);border-radius:10px;font-size:14px;outline:none;background:var(--bg);min-height:72px;resize:vertical" placeholder="输入备注，例如：活动备用内码">活动备用内码</textarea>
+          </div>
+        </div>
+        <div style="display:flex;gap:10px;margin-top:14px">
+          <button class="btn outline" style="flex:1;padding:12px 14px;font-size:14px" onclick="toggleInlineCodeForm(2,false)">取消</button>
+          <button class="btn primary" style="flex:1;padding:12px 14px;font-size:14px" onclick="submitInlineCodeForm(2)">保存内码</button>
+        </div>
+      </div>
+    </div>
+    <div style="padding:8px 16px 20px">
+      <div style="background:var(--surface);border-radius:12px;padding:14px 16px;box-shadow:var(--shadow);margin-bottom:10px">
+        <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:4px">
+          <span class="status-badge pending">待生成</span>
+          <span style="font-size:12px;color:var(--text-light)">2026-05-01 创建</span>
+        </div>
+        <div style="font-size:14px;font-weight:600;color:var(--text)">批号: NM20260501</div>
+        <div style="display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:8px;font-size:12px;color:var(--text-secondary)">
+          <div>生成数量: 3,000 个</div>
+          <div>创建人: 张明</div>
+          <div>备注: 五月活动备货</div>
+          <div>状态说明: 等待生码</div>
+        </div>
+        <div style="display:flex;gap:8px;margin-top:10px;padding-top:8px;border-top:1px solid var(--border)">
+          <button class="btn primary" style="padding:4px 12px;font-size:12px" onclick="this.textContent='已生成'">生成</button>
+          <button class="btn outline" style="padding:4px 12px;font-size:12px" onclick="toggleInlineCodeForm(2,true)">编辑</button>
+          <button class="btn danger" style="padding:4px 12px;font-size:12px" onclick="this.closest('div').parentElement.style.opacity='0.45'">删除</button>
+        </div>
+      </div>
+
+      <div style="background:var(--surface);border-radius:12px;padding:14px 16px;box-shadow:var(--shadow)">
+        <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:4px">
+          <span class="status-badge paid">已完成</span>
+          <span style="font-size:12px;color:var(--text-light)">2026-04-15 创建</span>
+        </div>
+        <div style="font-size:14px;font-weight:600;color:var(--text)">批号: NM20260415</div>
+        <div style="display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:8px;font-size:12px;color:var(--text-secondary)">
+          <div>生成数量: 2,000 个</div>
+          <div>码范围: NM00001 ~ NM02000</div>
+          <div>备注: -</div>
+          <div>文件状态: 可下载</div>
+        </div>
+        <div style="display:flex;gap:8px;margin-top:10px;padding-top:8px;border-top:1px solid var(--border)">
+          <button class="btn primary" style="padding:4px 12px;font-size:12px" onclick="this.innerHTML='<i class=&quot;fas fa-check&quot;></i> 已下载'"><i class="fas fa-download"></i> 下载 CSV</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+</div>
+
+<script>
+let currentCodeTab = 0;
+
+function switchSubTab(idx) {
+  currentCodeTab = idx;
+  const parent = document.getElementById('codeTabBar');
+  if (parent) {
+    parent.querySelectorAll('div').forEach((el, i) => {
+      el.style.color = i === idx ? 'var(--primary)' : 'var(--text-secondary)';
+      el.style.fontWeight = i === idx ? '600' : '500';
+      el.style.borderBottomColor = i === idx ? 'var(--primary)' : 'transparent';
+    });
+  }
+
+  document.getElementById('st-batch').style.display = idx === 0 ? 'block' : 'none';
+  document.getElementById('st-box').style.display = idx === 1 ? 'block' : 'none';
+  document.getElementById('st-inner').style.display = idx === 2 ? 'block' : 'none';
+  syncCodeAddBar();
+}
+
+function syncCodeAddBar() {
+  const addBtn = document.getElementById('addBarBtn');
+  if (!addBtn) return;
+  const labels = ['新建批次', '新建箱码', '新建内码'];
+  addBtn.innerHTML = '<i class="fas fa-plus"></i> ' + labels[currentCodeTab];
+  addBtn.onclick = function() {
+    if (currentCodeTab === 0) {
+      const batchNo = prompt('输入商品批次号', '20260509');
+      if (batchNo) {
+        addBtn.innerHTML = '<i class="fas fa-check"></i> 已创建';
+        setTimeout(syncCodeAddBar, 900);
+      }
+      return;
+    }
+    toggleInlineCodeForm(currentCodeTab, true);
+  };
+}
+
+function toggleInlineCodeForm(tabIndex, show) {
+  currentCodeTab = tabIndex;
+  const boxForm = document.getElementById('boxInlineForm');
+  const innerForm = document.getElementById('innerInlineForm');
+  if (boxForm) boxForm.style.display = 'none';
+  if (innerForm) innerForm.style.display = 'none';
+  if (show) {
+    if (tabIndex === 1 && boxForm) boxForm.style.display = 'block';
+    if (tabIndex === 2 && innerForm) innerForm.style.display = 'block';
+  }
+}
+
+function submitInlineCodeForm(tabIndex) {
+  const addBtn = document.getElementById('addBarBtn');
+  if (addBtn) {
+    addBtn.innerHTML = '<i class="fas fa-check"></i> 已保存';
+    setTimeout(syncCodeAddBar, 900);
+  }
+  toggleInlineCodeForm(tabIndex, false);
+}
+
+syncCodeAddBar();
+</script>

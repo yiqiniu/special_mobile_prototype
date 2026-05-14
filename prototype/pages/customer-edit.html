@@ -1,0 +1,166 @@
+<!-- ========== Customer Edit Form ========== -->
+<div style="padding:16px;padding-bottom:80px">
+
+  <!-- 门店名称 -->
+  <div class="form-group">
+    <label>门店名称</label>
+    <input type="text" class="form-input" value="幸福母婴店" placeholder="请输入门店名称">
+  </div>
+
+  <!-- 联系人 -->
+  <div class="form-group">
+    <label>联系人</label>
+    <input type="text" class="form-input" value="李芳" placeholder="请输入联系人">
+  </div>
+
+  <!-- 联系电话 -->
+  <div class="form-group">
+    <label>联系电话</label>
+    <input type="tel" class="form-input" value="138****5678" placeholder="请输入联系电话">
+  </div>
+
+  <!-- 提现人姓名 -->
+  <div class="form-group">
+    <label>提现人姓名</label>
+    <input type="text" class="form-input" value="李芳" placeholder="请输入提现人姓名">
+  </div>
+
+  <!-- 提现人手机 -->
+  <div class="form-group">
+    <label>提现人手机</label>
+    <input type="tel" class="form-input" value="138****5678" placeholder="请输入提现人手机">
+  </div>
+
+  <!-- 扫码返现 -->
+  <div class="form-group">
+    <label>扫码返现</label>
+    <div style="display:flex;gap:16px;padding:8px 0">
+      <label style="display:flex;align-items:center;gap:6px;font-size:15px;cursor:pointer">
+        <input type="radio" name="cashback" value="1" checked style="width:18px;height:18px;accent-color:var(--primary)"> 返
+      </label>
+      <label style="display:flex;align-items:center;gap:6px;font-size:15px;cursor:pointer">
+        <input type="radio" name="cashback" value="0" style="width:18px;height:18px;accent-color:var(--primary)"> 不返
+      </label>
+    </div>
+  </div>
+
+  <!-- 客户来源 -->
+  <div class="form-group">
+    <label>客户来源</label>
+    <div style="position:relative">
+      <div class="select-row" onclick="this.nextElementSibling.style.display='block'">
+        <span class="value" id="custSrc">业务员拜访</span>
+        <i class="fas fa-chevron-down" style="color:var(--text-light);font-size:10px"></i>
+      </div>
+      <div style="display:none;position:absolute;top:100%;left:0;right:0;background:var(--surface);border-radius:10px;box-shadow:0 8px 20px rgba(0,0,0,.12);z-index:10;overflow:hidden">
+        <div style="padding:12px 14px;cursor:pointer;background:#e3f2fd" onclick="this.parentElement.style.display='none';document.getElementById('custSrc').textContent='业务员拜访'">业务员拜访</div>
+        <div style="padding:12px 14px;cursor:pointer;border-top:1px solid var(--border)" onclick="this.parentElement.style.display='none';document.getElementById('custSrc').textContent='线上推广'">线上推广</div>
+        <div style="padding:12px 14px;cursor:pointer;border-top:1px solid var(--border)" onclick="this.parentElement.style.display='none';document.getElementById('custSrc').textContent='门店推荐'">门店推荐</div>
+        <div style="padding:12px 14px;cursor:pointer;border-top:1px solid var(--border)" onclick="this.parentElement.style.display='none';document.getElementById('custSrc').textContent='电话邀约'">电话邀约</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- 申请备注 -->
+  <div class="form-group">
+    <label>申请备注</label>
+    <textarea class="form-input" placeholder="请填写备注信息..."
+              style="width:100%;padding:12px 0;border:none;border-bottom:1.5px solid var(--border);font-size:15px;outline:none;background:transparent;resize:vertical;min-height:60px">客户经营稳定，信誉良好</textarea>
+  </div>
+
+  <!-- 平台备注 -->
+  <div class="form-group">
+    <label>平台备注</label>
+    <input type="text" class="form-input" value="重点客户" placeholder="平台备注">
+  </div>
+
+  <!-- 门店资料照片 -->
+  <div class="form-group">
+    <label><i class="fas fa-image"></i> 门店资料照片</label>
+    <div class="upload-grid">
+      <div class="upload-box"><i class="fas fa-check-circle" style="color:var(--green);font-size:24px"></i><span class="label">营业执照</span></div>
+      <div class="upload-box"><i class="fas fa-camera"></i><span class="label">门头照</span></div>
+      <div class="upload-box"><i class="fas fa-camera"></i><span class="label">店内照</span></div>
+      <div class="upload-box"><i class="fas fa-check-circle" style="color:var(--green);font-size:24px"></i><span class="label">承诺书</span></div>
+    </div>
+  </div>
+
+  <!-- 锁定区域（穿梭框样式） -->
+  <div class="form-group">
+    <label><i class="fas fa-lock"></i> 锁定区域</label>
+    <div style="display:flex;gap:8px;margin-top:8px">
+      <!-- 可用区域 -->
+      <div style="flex:1;border:1.5px solid var(--border);border-radius:10px;overflow:hidden">
+        <div style="padding:8px 10px;background:var(--bg);font-size:12px;font-weight:600;color:var(--text-secondary);text-align:center;border-bottom:1px solid var(--border)">可选区域</div>
+        <div style="padding:6px 10px;font-size:13px;color:var(--text);cursor:pointer;border-bottom:1px solid var(--border);display:flex;align-items:center;justify-content:space-between"
+             onclick="moveRegion(this,'right')">
+          <span>上城区解放路</span>
+          <i class="fas fa-arrow-right" style="color:var(--primary);font-size:11px"></i>
+        </div>
+        <div style="padding:6px 10px;font-size:13px;color:var(--text);cursor:pointer;border-bottom:1px solid var(--border);display:flex;align-items:center;justify-content:space-between"
+             onclick="moveRegion(this,'right')">
+          <span>下城区延安路</span>
+          <i class="fas fa-arrow-right" style="color:var(--primary);font-size:11px"></i>
+        </div>
+        <div style="padding:6px 10px;font-size:13px;color:var(--text);cursor:pointer;display:flex;align-items:center;justify-content:space-between"
+             onclick="moveRegion(this,'right')">
+          <span>滨江区江南大道</span>
+          <i class="fas fa-arrow-right" style="color:var(--primary);font-size:11px"></i>
+        </div>
+      </div>
+      <!-- 已锁定区域 -->
+      <div style="flex:1;border:1.5px solid var(--primary);border-radius:10px;overflow:hidden">
+        <div style="padding:8px 10px;background:#e3f2fd;font-size:12px;font-weight:600;color:var(--primary);text-align:center;border-bottom:1px solid var(--primary)">已锁定</div>
+        <div style="padding:6px 10px;font-size:13px;color:var(--text);cursor:pointer;border-bottom:1px solid var(--border);display:flex;align-items:center;justify-content:space-between"
+             onclick="moveRegion(this,'left')">
+          <span>西湖区文三路</span>
+          <i class="fas fa-arrow-left" style="color:var(--orange);font-size:11px"></i>
+        </div>
+        <div style="padding:6px 10px;font-size:13px;color:var(--text);cursor:pointer;display:flex;align-items:center;justify-content:space-between"
+             onclick="moveRegion(this,'left')">
+          <span>拱墅区莫干山路</span>
+          <i class="fas fa-arrow-left" style="color:var(--orange);font-size:11px"></i>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- 保存按钮 -->
+  <button onclick="navigateTo('customer-detail')"
+          style="width:100%;padding:16px;background:var(--primary);color:#fff;border:none;border-radius:12px;font-size:17px;font-weight:600;cursor:pointer;box-shadow:0 4px 12px rgba(21,101,192,.3);margin-top:20px">
+    <i class="fas fa-save"></i> 保存修改
+  </button>
+</div>
+
+<script>
+function moveRegion(el, direction) {
+  var text = el.querySelector('span').textContent;
+  var targetSide = direction === 'right' ? '已锁定' : '可选区域';
+  el.remove();
+
+  // Find target container
+  var containers = document.querySelectorAll('.form-group:last-child > div > div');
+  var targetContainer = null;
+  var sourceContainer = null;
+  containers.forEach(function(c) {
+    var header = c.querySelector('div:first-child');
+    if (header && header.textContent.trim() === targetSide) {
+      targetContainer = c;
+    }
+    if (header && (header.textContent.trim() === '可选区域' || header.textContent.trim() === '已锁定')) {
+      if (!sourceContainer && c !== targetContainer) sourceContainer = c;
+    }
+  });
+
+  if (!targetContainer) return;
+
+  var newItem = document.createElement('div');
+  var arrowIcon = direction === 'right' ? 'arrow-left' : 'arrow-right';
+  var arrowColor = direction === 'right' ? 'var(--orange)' : 'var(--primary)';
+  var newDir = direction === 'right' ? 'left' : 'right';
+  newItem.style.cssText = 'padding:6px 10px;font-size:13px;color:var(--text);cursor:pointer;border-bottom:1px solid var(--border);display:flex;align-items:center;justify-content:space-between';
+  newItem.innerHTML = '<span>' + text + '</span><i class="fas fa-' + arrowIcon + '" style="color:' + arrowColor + ';font-size:11px"></i>';
+  newItem.setAttribute('onclick', "moveRegion(this,'" + newDir + "')");
+  targetContainer.appendChild(newItem);
+}
+</script>

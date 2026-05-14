@@ -1,0 +1,103 @@
+<div style="padding:16px;padding-bottom:80px">
+
+  <!-- ===== 客户搜索 ===== -->
+  <div class="form-group">
+    <label>👤 客户 <span style="font-weight:400;color:var(--text-light);font-size:12px">搜索选择</span></label>
+    <div style="position:relative">
+      <div style="display:flex;align-items:center;background:var(--bg);border-radius:8px;padding:0 12px;border:1.5px solid var(--border)">
+        <i class="fas fa-search" style="color:var(--text-light);font-size:14px"></i>
+        <input type="text" placeholder="搜索客户名称、手机号..." onfocus="this.nextElementSibling.style.display='block'" style="flex:1;padding:12px 8px;border:none;background:transparent;font-size:15px;outline:none">
+      </div>
+      <div style="position:absolute;top:100%;left:0;right:0;background:var(--surface);border-radius:0 0 10px 10px;box-shadow:0 8px 20px rgba(0,0,0,.12);z-index:10;max-height:200px;overflow-y:auto;display:none">
+        <div style="padding:12px 14px;display:flex;justify-content:space-between;align-items:center;cursor:pointer;background:#e3f2fd;border-left:3px solid var(--primary)"
+             onclick="this.parentElement.style.display='none';this.closest('.form-group').querySelector('input').value='幸福母婴店'">
+          <div>
+            <div style="font-size:14px;font-weight:600;color:var(--text)">幸福母婴店</div>
+            <div style="font-size:12px;color:var(--text-light)">李芳 · 138****5678</div>
+          </div>
+          <div style="font-size:11px;padding:2px 8px;background:var(--primary);color:#fff;border-radius:4px">已选</div>
+        </div>
+        <div style="padding:12px 14px;display:flex;justify-content:space-between;align-items:center;cursor:pointer"
+             onclick="this.parentElement.style.display='none';this.closest('.form-group').querySelector('input').value='阳光宝贝'">
+          <div>
+            <div style="font-size:14px;font-weight:500;color:var(--text)">阳光宝贝</div>
+            <div style="font-size:12px;color:var(--text-light)">王芳 · 139****1234</div>
+          </div>
+          <div style="font-size:11px;color:var(--text-light)">可用额度: ¥30,000</div>
+        </div>
+        <div style="padding:12px 14px;display:flex;justify-content:space-between;align-items:center;cursor:pointer"
+             onclick="this.parentElement.style.display='none';this.closest('.form-group').querySelector('input').value='爱婴坊'">
+          <div>
+            <div style="font-size:14px;font-weight:500;color:var(--text)">爱婴坊</div>
+            <div style="font-size:12px;color:var(--text-light)">赵丽 · 137****9876</div>
+          </div>
+          <div style="font-size:11px;color:var(--text-light)">可用额度: ¥20,000</div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ===== 预存活动 ===== -->
+  <div class="form-group" style="position:relative">
+    <label>📋 预存活动</label>
+    <div class="select-row" onclick="toggleActDropdown()">
+      <span class="placeholder" id="actName">请选择预存活动</span>
+      <i class="fas fa-chevron-down" style="color:var(--text-light);font-size:10px"></i>
+    </div>
+    <div id="actOpts" style="display:none;position:absolute;top:100%;left:0;right:0;background:var(--surface);border-radius:10px;box-shadow:0 8px 20px rgba(0,0,0,.12);z-index:10;overflow:hidden">
+      <div style="padding:12px 14px;cursor:pointer;background:#e3f2fd" onclick="pickAct('倍耀香预存活动',1200)">倍耀香预存活动 <span style="float:right;color:var(--text-light)">¥1,200/箱</span></div>
+      <div style="padding:12px 14px;cursor:pointer;border-top:1px solid var(--border)" onclick="pickAct('倍乐壮预存活动',1500)">倍乐壮预存活动 <span style="float:right;color:var(--text-light)">¥1,500/箱</span></div>
+      <div style="padding:12px 14px;cursor:pointer;border-top:1px solid var(--border)" onclick="pickAct('倍乐高预存活动',1800)">倍乐高预存活动 <span style="float:right;color:var(--text-light)">¥1,800/箱</span></div>
+      <div style="padding:12px 14px;cursor:pointer;border-top:1px solid var(--border)" onclick="pickAct('618年中大促活动',1000)">618年中大促活动 <span style="float:right;color:var(--text-light)">¥1,000/箱</span></div>
+    </div>
+  </div>
+
+  <!-- ===== 购买数量 ===== -->
+  <div class="form-group">
+    <label>📦 购买数量 <span style="font-weight:400;color:var(--text-light);font-size:12px">箱</span></label>
+    <input type="number" value="5" min="1" class="form-input" placeholder="输入购买箱数" oninput="calcTotal()" id="purchaseQty">
+    <div style="margin-top:6px;font-size:12px;color:var(--text-light)">
+      <i class="fas fa-info-circle"></i> 活动单价: <span id="unitPriceLabel">¥1,200/箱</span>
+    </div>
+  </div>
+
+  <!-- ===== 金额汇总 ===== -->
+  <div class="detail-section" style="margin:0 0 16px">
+    <div class="row"><span class="label">购买箱数</span><span class="value" id="qtyDisplay">5 箱</span></div>
+    <div class="row"><span class="label">单价</span><span class="value" id="unitPriceDisplay">¥1,200/箱</span></div>
+    <div class="divider"></div>
+    <div class="row"><span class="label" style="font-weight:600">预存总金额</span><span class="value" style="font-weight:700;font-size:18px;color:var(--red)" id="totalAmount">¥6,000</span></div>
+  </div>
+
+  <!-- ===== 生成预存单按钮 ===== -->
+  <button onclick="navigateTo('prestored-pay')" style="width:100%;padding:16px;background:var(--primary);color:#fff;border:none;border-radius:12px;font-size:17px;font-weight:600;cursor:pointer;box-shadow:0 4px 12px rgba(21,101,192,.3)">
+    <i class="fas fa-file-invoice"></i> 生成预存单
+  </button>
+</div>
+
+<script>
+var currentUnitPrice = 1200;
+function toggleActDropdown() {
+  var d = document.getElementById('actOpts');
+  d.style.display = d.style.display === 'block' ? 'none' : 'block';
+}
+function pickAct(name, price) {
+  var el = document.getElementById('actName');
+  el.textContent = name; el.style.color = 'var(--text)';
+  document.getElementById('actOpts').style.display = 'none';
+  currentUnitPrice = price;
+  document.getElementById('unitPriceLabel').textContent = '¥' + price + '/箱';
+  document.getElementById('unitPriceDisplay').textContent = '¥' + price + '/箱';
+  calcTotal();
+}
+document.addEventListener('click', function(e) {
+  if (!e.target.closest('.form-group[style*="relative"]')) document.getElementById('actOpts').style.display = 'none';
+});
+function calcTotal() {
+  const qty = parseFloat(document.getElementById('purchaseQty').value) || 0;
+  const total = qty * currentUnitPrice;
+  document.getElementById('qtyDisplay').textContent = qty + ' 箱';
+  document.getElementById('totalAmount').textContent = '¥' + total.toLocaleString();
+}
+calcTotal();
+</script>

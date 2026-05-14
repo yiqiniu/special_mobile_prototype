@@ -8,9 +8,9 @@
     </div>
   </div>
   <div class="quick-questions">
-    <span class="q">本周销售额是多少？</span>
-    <span class="q">有哪些待审核申请？</span>
-    <span class="q">如何新建订单？</span>
+    <span class="q" onclick="askAI('本周销售额是多少？')">本周销售额是多少？</span>
+    <span class="q" onclick="askAI('有哪些待审核申请？')">有哪些待审核申请？</span>
+    <span class="q" onclick="askAI('如何新建订单？')">如何新建订单？</span>
   </div>
 </div>
 
@@ -42,8 +42,8 @@
       </div>
       <!-- Follow-up prompt -->
       <div style="margin-top:8px;display:flex;gap:6px;flex-wrap:wrap">
-        <span style="padding:4px 12px;border:1px solid var(--border);border-radius:12px;font-size:12px;color:var(--text-secondary);cursor:pointer">查看详细报表</span>
-        <span style="padding:4px 12px;border:1px solid var(--border);border-radius:12px;font-size:12px;color:var(--text-secondary);cursor:pointer">导出数据</span>
+        <span style="padding:4px 12px;border:1px solid var(--border);border-radius:12px;font-size:12px;color:var(--text-secondary);cursor:pointer" onclick="askAI('查看详细报表')">查看详细报表</span>
+        <span style="padding:4px 12px;border:1px solid var(--border);border-radius:12px;font-size:12px;color:var(--text-secondary);cursor:pointer" onclick="askAI('导出数据')">导出数据</span>
       </div>
     </div>
   </div>
@@ -51,8 +51,24 @@
 
 <!-- Chat Input Bar -->
 <div class="ai-chat-input" style="display:flex;align-items:center;gap:8px;padding:10px 16px">
-  <input type="text" placeholder="输入您的问题..." style="flex:1;padding:10px 16px;border:1.5px solid var(--border);border-radius:20px;font-size:14px;outline:none;background:var(--bg)">
-  <button style="width:38px;height:38px;border-radius:50%;background:var(--primary);color:#fff;border:none;cursor:pointer;display:flex;align-items:center;justify-content:center">
+  <input type="text" id="aiInput" placeholder="输入您的问题..." onkeydown="if(event.key==='Enter')sendAI()" style="flex:1;padding:10px 16px;border:1.5px solid var(--border);border-radius:20px;font-size:14px;outline:none;background:var(--bg)">
+  <button onclick="sendAI()" style="width:38px;height:38px;border-radius:50%;background:var(--primary);color:#fff;border:none;cursor:pointer;display:flex;align-items:center;justify-content:center">
     <i class="fas fa-paper-plane" style="font-size:14px"></i>
   </button>
 </div>
+<script>
+function askAI(q) {
+  document.getElementById('aiInput').value = q;
+  sendAI();
+}
+function sendAI() {
+  var q = document.getElementById('aiInput').value.trim();
+  if (!q) return;
+  document.getElementById('aiInput').value = '';
+  var msgs = document.querySelector('.ai-chat-area');
+  var html = '<div style="display:flex;justify-content:flex-end;margin-bottom:16px"><div style="max-width:75%"><div style="background:var(--primary);color:#fff;padding:12px 16px;border-radius:16px 4px 16px 16px;font-size:14px;line-height:1.5">' + q + '</div><div style="text-align:right;font-size:11px;color:var(--text-light);margin-top:4px">刚刚</div></div></div>';
+  html += '<div style="display:flex;justify-content:flex-start;margin-bottom:16px"><div style="max-width:75%"><div style="background:var(--surface);padding:12px 16px;border-radius:4px 16px 16px 16px;font-size:14px;line-height:1.6;box-shadow:var(--shadow)">好的，正在处理您的请求...</div></div></div>';
+  msgs.insertAdjacentHTML('beforeend', html);
+  msgs.scrollTop = msgs.scrollHeight;
+}
+</script>

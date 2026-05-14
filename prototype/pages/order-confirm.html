@@ -64,6 +64,6 @@
 
 <!-- Action buttons -->
 <div style="padding:16px;display:flex;gap:10px">
-  <button class="btn outline" style="flex:1;padding:14px;border-radius:12px;font-size:15px;font-weight:600;cursor:pointer;border:1.5px solid var(--primary);background:transparent;color:var(--primary)" onclick="alert('稍后付款')">稍后付款</button>
-  <button class="btn primary" style="flex:1;padding:14px;border-radius:12px;font-size:15px;font-weight:600;cursor:pointer;border:none;background:var(--primary);color:#fff" onclick="alert('余额支付成功！')">确认付款</button>
+  <button class="btn outline" style="flex:1;padding:14px;border-radius:12px;font-size:15px;font-weight:600;cursor:pointer;border:1.5px solid var(--primary);background:transparent;color:var(--primary)" onclick="this.textContent='已保存，待支付'">稍后付款</button>
+  <button class="btn primary" style="flex:1;padding:14px;border-radius:12px;font-size:15px;font-weight:600;cursor:pointer;border:none;background:var(--primary);color:#fff" onclick="this.textContent='支付成功';this.style.background='var(--green)'">确认付款</button>
 </div>

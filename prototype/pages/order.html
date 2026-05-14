@@ -12,8 +12,8 @@
     <div class="tab-item">待付款 <span class="count">0</span></div>
     <div class="tab-item">待提交 <span class="count">1</span></div>
     <div class="tab-item">待发货 <span class="count">2</span></div>
-    <div class="tab-item">已完成 <span class="count">8</span></div>
-    <div class="tab-item">已作废 <span class="count">1</span></div>
+    <div class="tab-item">已完成</div>
+    <div class="tab-item">已作废</div>
   </div>
 
   <div class="order-card" onclick="navigateTo('order-detail')">
@@ -61,7 +61,7 @@
       <span class="right">¥5,200</span>
     </div>
     <div class="actions">
-      <button class="btn primary" onclick="event.stopPropagation();alert('发货')">发货</button>
+      <button class="btn primary" onclick="event.stopPropagation();this.textContent='已发货';this.style.opacity='0.6';this.style.cursor='default'">发货</button>
       <button class="btn outline" onclick="event.stopPropagation();navigateTo('order-detail')">详情</button>
     </div>
   </div>

@@ -1,0 +1,157 @@
+<!-- ========== Create Drainage Order ========== -->
+<div style="padding:16px;padding-bottom:80px">
+
+  <!-- ===== Customer Search ===== -->
+  <div class="form-group">
+    <label><i class="fas fa-store"></i> 客户 <span style="font-weight:400;color:var(--text-light);font-size:12px">搜索选择</span></label>
+    <div style="position:relative">
+      <div style="display:flex;align-items:center;background:var(--bg);border-radius:8px;padding:0 12px;border:1.5px solid var(--border)">
+        <i class="fas fa-search" style="color:var(--text-light);font-size:14px"></i>
+        <input type="text" placeholder="搜索客户名称、手机号..."
+               onfocus="document.getElementById('customerSearchResults').style.display='block'"
+               oninput="filterCustomerResults(this.value)"
+               style="flex:1;padding:12px 8px;border:none;background:transparent;font-size:15px;outline:none">
+      </div>
+      <div id="customerSearchResults"
+           style="position:absolute;top:100%;left:0;right:0;background:var(--surface);border-radius:0 0 10px 10px;box-shadow:0 8px 20px rgba(0,0,0,.12);z-index:10;max-height:200px;overflow-y:auto;display:none">
+        <div class="customer-result-item" style="padding:12px 14px;display:flex;justify-content:space-between;align-items:center;cursor:pointer;border-bottom:1px solid var(--border)"
+             onclick="selectCustomer(this,'幸福母婴店','李芳 · 138****5678')">
+          <div>
+            <div style="font-size:14px;font-weight:600;color:var(--text)">幸福母婴店</div>
+            <div style="font-size:12px;color:var(--text-light)">李芳 · 138****5678</div>
+          </div>
+          <span style="font-size:11px;padding:2px 8px;background:#e3f2fd;color:var(--primary);border-radius:4px">已选</span>
+        </div>
+        <div class="customer-result-item" style="padding:12px 14px;display:flex;justify-content:space-between;align-items:center;cursor:pointer;border-bottom:1px solid var(--border)"
+             onclick="selectCustomer(this,'阳光宝贝','王芳 · 139****1234')">
+          <div>
+            <div style="font-size:14px;font-weight:500;color:var(--text)">阳光宝贝</div>
+            <div style="font-size:12px;color:var(--text-light)">王芳 · 139****1234</div>
+          </div>
+          <span style="font-size:11px;color:var(--text-light)">信用: A</span>
+        </div>
+        <div class="customer-result-item" style="padding:12px 14px;display:flex;justify-content:space-between;align-items:center;cursor:pointer"
+             onclick="selectCustomer(this,'爱婴坊','赵丽 · 137****9876')">
+          <div>
+            <div style="font-size:14px;font-weight:500;color:var(--text)">爱婴坊</div>
+            <div style="font-size:12px;color:var(--text-light)">赵丽 · 137****9876</div>
+          </div>
+          <span style="font-size:11px;color:var(--text-light)">信用: B</span>
+        </div>
+      </div>
+    </div>
+    <!-- Selected customer info -->
+    <div id="selectedCustomerInfo" style="display:none;margin-top:8px;padding:8px 12px;background:#e3f2fd;border-radius:8px">
+      <div style="font-size:14px;font-weight:600;color:var(--text)" id="selectedCustName">幸福母婴店</div>
+      <div style="font-size:12px;color:var(--text-light)" id="selectedCustPhone">李芳 · 138****5678</div>
+    </div>
+  </div>
+
+  <!-- ===== Activity Dropdown ===== -->
+  <div class="form-group">
+    <label><i class="fas fa-bullhorn"></i> 引流活动</label>
+    <div style="position:relative">
+      <div class="select-row" onclick="this.nextElementSibling.style.display='block'">
+        <span class="value" id="selectedActivity">618年中大促活动</span>
+        <i class="fas fa-chevron-down" style="color:var(--text-light);font-size:10px"></i>
+      </div>
+      <div style="display:none;position:absolute;top:100%;left:0;right:0;background:var(--surface);border-radius:10px;box-shadow:0 8px 20px rgba(0,0,0,.12);z-index:10;overflow:hidden">
+        <div style="padding:12px 14px;cursor:pointer;background:#e3f2fd" onclick="this.parentElement.style.display='none';document.getElementById('selectedActivity').textContent='618年中大促活动'">618年中大促活动 <span style="float:right;color:var(--text-light);font-size:12px">¥99/组</span></div>
+        <div style="padding:12px 14px;cursor:pointer;border-top:1px solid var(--border)" onclick="this.parentElement.style.display='none';document.getElementById('selectedActivity').textContent='五一特惠活动'">五一特惠活动 <span style="float:right;color:var(--text-light);font-size:12px">¥129/组</span></div>
+        <div style="padding:12px 14px;cursor:pointer;border-top:1px solid var(--border)" onclick="this.parentElement.style.display='none';document.getElementById('selectedActivity').textContent='新客专享活动'">新客专享活动 <span style="float:right;color:var(--text-light);font-size:12px">¥89/组</span></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ===== Auto-displayed Product Info (shown after customer+activity selection) ===== -->
+  <div id="productInfoSection" style="display:block">
+    <div class="form-group">
+      <label><i class="fas fa-box"></i> 活动商品</label>
+      <div style="background:var(--bg);border-radius:10px;padding:12px;margin-top:4px">
+        <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:8px">
+          <div>
+            <div style="font-size:14px;font-weight:600;color:var(--text)">【新包】倍乐高儿童成长奶粉808克</div>
+            <div style="font-size:12px;color:var(--text-light)">规格: 808g/听</div>
+          </div>
+          <div style="text-align:right">
+            <div style="font-size:14px;font-weight:600;color:var(--text)">× 3听</div>
+            <div style="font-size:11px;color:var(--text-light)">已选数量</div>
+          </div>
+        </div>
+        <div style="display:flex;gap:8px;margin-top:8px">
+          <!-- Quantity Adjuster -->
+          <div style="display:flex;align-items:center;gap:4px;flex:1">
+            <span style="width:32px;height:32px;display:flex;align-items:center;justify-content:center;border-radius:50%;border:1.5px solid var(--border);cursor:pointer;font-size:16px;color:var(--text-secondary)" onclick="adjustQty(-1)">−</span>
+            <input type="number" id="productQty" value="3" min="1"
+                   style="width:50px;text-align:center;padding:4px 0;border:none;font-size:18px;font-weight:700;outline:none;background:transparent;color:var(--text)">
+            <span style="width:32px;height:32px;display:flex;align-items:center;justify-content:center;border-radius:50%;background:var(--primary);color:#fff;cursor:pointer;font-size:16px" onclick="adjustQty(1)">+</span>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Price Summary -->
+    <div class="detail-section" style="margin:0 0 16px">
+      <div class="row">
+        <span class="label">商品价格</span>
+        <span class="value" style="color:var(--red);font-weight:700;font-size:16px">&#165;99</span>
+      </div>
+      <div class="row">
+        <span class="label">返现金额</span>
+        <span class="value" style="color:var(--green);font-weight:600">&#165;30</span>
+      </div>
+      <div class="divider"></div>
+      <div style="display:flex;justify-content:space-between;padding:4px 0">
+        <span style="font-size:13px;color:var(--text-secondary)">合计</span>
+        <span style="font-size:18px;font-weight:700;color:var(--red)" id="drainageTotal">&#165;297</span>
+      </div>
+    </div>
+  </div>
+
+  <!-- ===== Save Button ===== -->
+  <button onclick="navigateTo('drainage-pay')"
+          style="width:100%;padding:16px;background:var(--primary);color:#fff;border:none;border-radius:12px;font-size:17px;font-weight:600;cursor:pointer;box-shadow:0 4px 12px rgba(21,101,192,.3)">
+    <i class="fas fa-save"></i> 保存并生成付款码
+  </button>
+</div>
+
+<script>
+function filterCustomerResults(val) {
+  var items = document.querySelectorAll('.customer-result-item');
+  items.forEach(function(item) {
+    var text = item.textContent.toLowerCase();
+    if (text.indexOf(val.toLowerCase()) > -1) {
+      item.style.display = 'flex';
+    } else {
+      item.style.display = 'none';
+    }
+  });
+}
+
+function selectCustomer(el, name, phone) {
+  document.getElementById('customerSearchResults').style.display = 'none';
+  var input = el.closest('.form-group').querySelector('input');
+  input.value = name;
+  var info = document.getElementById('selectedCustomerInfo');
+  document.getElementById('selectedCustName').textContent = name;
+  document.getElementById('selectedCustPhone').textContent = phone;
+  info.style.display = 'block';
+  // Highlight selected
+  document.querySelectorAll('.customer-result-item').forEach(function(i) {
+    i.style.background = 'transparent';
+    i.querySelector('span:last-child').textContent = i.querySelector('span:last-child').textContent.replace(' ✅', '');
+  });
+  var badge = el.querySelector('span:last-child');
+  if (badge.textContent.indexOf('已选') === -1) badge.textContent += ' ✅';
+}
+
+function adjustQty(delta) {
+  var input = document.getElementById('productQty');
+  var val = parseInt(input.value) || 1;
+  val = Math.max(1, val + delta);
+  input.value = val;
+  // Update total
+  var total = val * 99;
+  document.getElementById('drainageTotal').textContent = '¥' + total;
+}
+</script>

@@ -1,0 +1,190 @@
+<div style="padding:16px;padding-bottom:80px">
+
+  <!-- ===== 收款类目 ===== -->
+  <div class="form-group" style="position:relative">
+    <label>📂 收款类目</label>
+    <div class="select-row" onclick="this.nextElementSibling.style.display='block'">
+      <span class="placeholder" id="catLabel">收款类目</span>
+      <i class="fas fa-chevron-down" style="color:var(--text-light);font-size:10px"></i>
+    </div>
+    <div id="catPanel" style="display:none;position:absolute;top:100%;left:0;right:0;background:var(--surface);border-radius:10px;box-shadow:0 8px 20px rgba(0,0,0,.12);z-index:10;overflow:hidden">
+      <div style="padding:12px 14px;cursor:pointer;background:#e3f2fd" onclick="pickCat('奶粉零售')">奶粉零售</div>
+      <div style="padding:12px 14px;cursor:pointer;border-top:1px solid var(--border)" onclick="pickCat('体验服务')">体验服务</div>
+      <div style="padding:12px 14px;cursor:pointer;border-top:1px solid var(--border)" onclick="pickCat('活动收费')">活动收费</div>
+    </div>
+    <div style="margin-top:6px;font-size:12px;color:var(--text-light);display:flex;gap:6px;flex-wrap:wrap">
+      <span style="padding:2px 8px;background:#e3f2fd;color:var(--primary);border-radius:4px;cursor:pointer" onclick="selectCategory(this,'奶粉零售')">奶粉零售</span>
+      <span style="padding:2px 8px;background:#f5f5f5;color:var(--text-light);border-radius:4px;cursor:pointer" onclick="selectCategory(this,'体验服务')">体验服务</span>
+      <span style="padding:2px 8px;background:#f5f5f5;color:var(--text-light);border-radius:4px;cursor:pointer" onclick="selectCategory(this,'活动收费')">活动收费</span>
+    </div>
+  </div>
+
+  <!-- ===== 客户搜索 ===== -->
+  <div class="form-group">
+    <label>👤 客户 <span style="font-weight:400;color:var(--text-light);font-size:12px">搜索选择</span></label>
+    <div style="position:relative">
+      <div style="display:flex;align-items:center;background:var(--bg);border-radius:8px;padding:0 12px;border:1.5px solid var(--border)">
+        <i class="fas fa-search" style="color:var(--text-light);font-size:14px"></i>
+        <input type="text" placeholder="搜索客户名称、手机号..." onfocus="this.nextElementSibling.style.display='block'" style="flex:1;padding:12px 8px;border:none;background:transparent;font-size:15px;outline:none">
+      </div>
+      <div style="position:absolute;top:100%;left:0;right:0;background:var(--surface);border-radius:0 0 10px 10px;box-shadow:0 8px 20px rgba(0,0,0,.12);z-index:10;max-height:200px;overflow-y:auto;display:none">
+        <div style="padding:12px 14px;display:flex;justify-content:space-between;align-items:center;cursor:pointer;background:#e3f2fd;border-left:3px solid var(--primary)"
+             onclick="selectCustomer(this,'幸福母婴店','李芳','138****5678')">
+          <div>
+            <div style="font-size:14px;font-weight:600;color:var(--text)">幸福母婴店</div>
+            <div style="font-size:12px;color:var(--text-light)">李芳 · 138****5678</div>
+          </div>
+          <div style="font-size:11px;padding:2px 8px;background:var(--primary);color:#fff;border-radius:4px">已选</div>
+        </div>
+        <div style="padding:12px 14px;display:flex;justify-content:space-between;align-items:center;cursor:pointer"
+             onclick="selectCustomer(this,'阳光宝贝','王芳','139****1234')">
+          <div>
+            <div style="font-size:14px;font-weight:500;color:var(--text)">阳光宝贝</div>
+            <div style="font-size:12px;color:var(--text-light)">王芳 · 139****1234</div>
+          </div>
+          <div style="font-size:11px;color:var(--text-light)">可用额度: ¥30,000</div>
+        </div>
+        <div style="padding:12px 14px;display:flex;justify-content:space-between;align-items:center;cursor:pointer"
+             onclick="selectCustomer(this,'爱婴坊','赵丽','137****9876')">
+          <div>
+            <div style="font-size:14px;font-weight:500;color:var(--text)">爱婴坊</div>
+            <div style="font-size:12px;color:var(--text-light)">赵丽 · 137****9876</div>
+          </div>
+          <div style="font-size:11px;color:var(--text-light)">可用额度: ¥20,000</div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ===== 客户余额/押金（选择客户后显示） ===== -->
+  <div id="balanceSection" class="form-group" style="display:none">
+    <label>💰 客户资金</label>
+    <div class="row" style="display:flex;justify-content:space-between;padding:6px 0;font-size:14px">
+      <span style="color:var(--text-secondary)">可用余额</span>
+      <span style="color:var(--green);font-weight:600">¥12,500</span>
+    </div>
+    <div class="row" style="display:flex;justify-content:space-between;padding:6px 0;font-size:14px">
+      <span style="color:var(--text-secondary)">押金</span>
+      <span style="color:var(--primary);font-weight:600">¥5,000</span>
+    </div>
+  </div>
+
+  <!-- ===== 单价 ===== -->
+  <div class="form-group">
+    <label>💰 单价</label>
+    <input type="number" value="200" min="0" step="0.01" class="form-input" placeholder="输入单价" id="unitPrice" oninput="calcOfflineTotal()">
+  </div>
+
+  <!-- ===== 数量（步进器） ===== -->
+  <div class="form-group">
+    <label>🔢 数量</label>
+    <div style="display:flex;align-items:center;gap:12px">
+      <span style="width:36px;height:36px;display:flex;align-items:center;justify-content:center;border-radius:50%;border:1.5px solid var(--border);cursor:pointer;font-size:16px;color:var(--text-secondary)"
+            onclick="adjustQty(-1)">−</span>
+      <input type="number" value="1" min="1" id="quantity" style="width:60px;text-align:center;padding:8px 0;border:none;font-size:18px;font-weight:600;outline:none;background:transparent" oninput="calcOfflineTotal()">
+      <span style="width:36px;height:36px;display:flex;align-items:center;justify-content:center;border-radius:50%;background:var(--primary);color:#fff;cursor:pointer;font-size:16px"
+            onclick="adjustQty(1)">+</span>
+    </div>
+  </div>
+
+  <!-- ===== 订单类型 ===== -->
+  <div id="orderTypeSection" class="form-group">
+    <label>📋 订单类型</label>
+    <div style="display:flex;gap:8px">
+      <div style="flex:1;padding:12px;border-radius:10px;border:1.5px solid var(--primary);background:#e3f2fd;text-align:center;font-size:14px;font-weight:600;color:var(--primary);cursor:pointer;display:flex;align-items:center;justify-content:center;gap:6px"
+           onclick="selectOrderType(this,'collect')">
+        <i class="fas fa-check-circle"></i> 收款单
+      </div>
+      <div style="flex:1;padding:12px;border-radius:10px;border:1.5px solid var(--border);text-align:center;font-size:14px;font-weight:500;color:var(--text-secondary);cursor:pointer;display:flex;align-items:center;justify-content:center;gap:6px"
+           onclick="selectOrderType(this,'trial')">
+        体验单
+      </div>
+    </div>
+  </div>
+
+  <!-- ===== 金额汇总 ===== -->
+  <div class="detail-section" style="margin:0 0 16px">
+    <div class="row"><span class="label">单价</span><span class="value" id="priceDisplay">¥200</span></div>
+    <div class="row"><span class="label">数量</span><span class="value" id="qtyDisplay">1</span></div>
+    <div class="divider"></div>
+    <div class="row"><span class="label" style="font-weight:600">合计金额</span><span class="value" style="font-weight:700;font-size:18px;color:var(--red)" id="totalDisplay">¥200</span></div>
+  </div>
+
+  <!-- ===== 保存并生成付款码 ===== -->
+  <button onclick="navigateTo('offline-pay-code')" style="width:100%;padding:16px;background:var(--primary);color:#fff;border:none;border-radius:12px;font-size:17px;font-weight:600;cursor:pointer;box-shadow:0 4px 12px rgba(21,101,192,.3)">
+    <i class="fas fa-save"></i> 保存并生成付款码
+  </button>
+</div>
+
+<script>
+function selectCategory(el, name) {
+  document.querySelectorAll('.form-group:first-child .select-row .placeholder').forEach(p => p.textContent = name);
+  document.querySelectorAll('.form-group:first-child span[onclick]').forEach(s => {
+    s.style.background = '#f5f5f5';
+    s.style.color = 'var(--text-light)';
+  });
+  el.style.background = '#e3f2fd';
+  el.style.color = 'var(--primary)';
+  // Show order type section for categories that support experience orders
+  if (name === '体验服务') {
+    document.getElementById('orderTypeSection').style.display = 'block';
+  } else {
+    document.getElementById('orderTypeSection').style.display = 'none';
+  }
+}
+function pickCat(name) {
+  document.getElementById('catLabel').textContent=name;
+  document.getElementById('catLabel').style.color='var(--text)';
+  document.getElementById('catPanel').style.display='none';
+  // also trigger the chip selection
+  var chips=document.querySelectorAll('.form-group:first-child span[onclick*="selectCategory"]');
+  chips.forEach(function(c){if(c.textContent.trim()===name)c.click();});
+}
+
+function selectCustomer(el, name, contact, phone) {
+  const parent = el.closest('.form-group');
+  parent.querySelector('input').value = name + ' · ' + contact;
+  parent.querySelector('[style*="display:none"]').style.display = 'none';
+  document.getElementById('balanceSection').style.display = 'block';
+}
+
+function adjustQty(delta) {
+  const input = document.getElementById('quantity');
+  let v = parseInt(input.value) || 1;
+  v = Math.max(1, v + delta);
+  input.value = v;
+  calcOfflineTotal();
+}
+
+function selectOrderType(el, type) {
+  const parent = el.parentElement;
+  parent.querySelectorAll('div').forEach(d => {
+    d.style.borderColor = 'var(--border)';
+    d.style.background = 'transparent';
+    d.style.color = 'var(--text-secondary)';
+    d.style.fontWeight = '500';
+    d.querySelector('i')?.classList.remove('fa-check-circle');
+    d.querySelector('i')?.classList.add('fa-circle');
+  });
+  el.style.borderColor = 'var(--primary)';
+  el.style.background = '#e3f2fd';
+  el.style.color = 'var(--primary)';
+  el.style.fontWeight = '600';
+  el.querySelector('i')?.classList.remove('fa-circle');
+  el.querySelector('i')?.classList.add('fa-check-circle');
+}
+
+function calcOfflineTotal() {
+  const price = parseFloat(document.getElementById('unitPrice').value) || 0;
+  const qty = parseInt(document.getElementById('quantity').value) || 0;
+  const total = price * qty;
+  document.getElementById('priceDisplay').textContent = '¥' + price.toLocaleString();
+  document.getElementById('qtyDisplay').textContent = qty;
+  document.getElementById('totalDisplay').textContent = '¥' + total.toLocaleString();
+}
+calcOfflineTotal();
+document.addEventListener('click',function(e){
+  if(!e.target.closest('.form-group[style*="relative"]')&&!e.target.closest('[onclick*="selectCategory"]'))
+    document.getElementById('catPanel').style.display='none';
+});
+</script>

@@ -1,0 +1,91 @@
+<div style="position:relative;min-height:100%">
+  <!-- Search bar -->
+  <div style="padding:10px 16px;background:var(--surface);border-bottom:1px solid var(--border)">
+    <div style="display:flex;align-items:center;background:var(--bg);border-radius:10px;padding:0 12px">
+      <i class="fas fa-search" style="color:var(--text-light);font-size:14px"></i>
+      <input type="text" placeholder="搜索订单号/客户名/手机号..." style="flex:1;padding:10px 8px;border:none;background:transparent;font-size:14px;outline:none">
+    </div>
+  </div>
+
+  <div class="tabs-scroll">
+    <div class="tab-item active" onclick="switchPrestoreTab(this,'all')">全部 <span class="count">99</span></div>
+    <div class="tab-item" onclick="switchPrestoreTab(this,'pending')">待付款 <span class="count">0</span></div>
+    <div class="tab-item" onclick="switchPrestoreTab(this,'ready')">可使用 <span class="count">2</span></div>
+    <div class="tab-item" onclick="switchPrestoreTab(this,'done')">已完成 <span class="count">8</span></div>
+  </div>
+
+  <!-- Card: 可使用 -->
+  <div class="order-card" onclick="navigateTo('prestored-detail')">
+    <div class="top">
+      <span class="order-no">
+        YC202605040001
+        <span class="copy-btn" onclick="event.stopPropagation();copyText('YC202605040001',this)" style="font-size:11px;color:var(--text-light);cursor:pointer;margin-left:4px"><i class="far fa-copy"></i></span>
+      </span>
+      <span class="status-badge paid">✅ 可使用</span>
+    </div>
+    <div class="customer">幸福母婴店 · 李芳</div>
+    <div style="font-size:12px;color:var(--text-secondary);margin-top:2px">
+      <i class="fas fa-tag" style="font-size:10px;margin-right:2px"></i> 倍耀香预存活动
+    </div>
+    <div class="detail" style="margin-top:4px">
+      <span class="left" style="font-size:12px">已购 <strong style="color:var(--text);font-weight:600">5箱</strong> · 可用 <strong style="color:var(--green);font-weight:600">3箱</strong></span>
+      <span class="right">¥6,000</span>
+    </div>
+    <div class="actions">
+      <button class="btn primary" onclick="event.stopPropagation();navigateTo('prestored-detail')">去使用</button>
+    </div>
+  </div>
+
+  <div class="order-card" data-status="pending" onclick="navigateTo('prestored-detail')">
+    <div class="top">
+      <span class="order-no">
+        YC202605030002
+        <span class="copy-btn" onclick="event.stopPropagation();copyText('YC202605030002',this)" style="font-size:11px;color:var(--text-light);cursor:pointer;margin-left:4px"><i class="far fa-copy"></i></span>
+      </span>
+      <span class="status-badge pending">⏳ 待付款</span>
+    </div>
+    <div class="customer">阳光宝贝 · 王芳</div>
+    <div style="font-size:12px;color:var(--text-secondary);margin-top:2px">
+      <i class="fas fa-tag" style="font-size:10px;margin-right:2px"></i> 倍乐壮预存活动
+    </div>
+    <div class="detail" style="margin-top:4px">
+      <span class="left" style="font-size:12px">已购 <strong style="color:var(--text);font-weight:600">3箱</strong> · 可用 <strong style="color:var(--green);font-weight:600">0箱</strong></span>
+      <span class="right">¥3,600</span>
+    </div>
+    <div class="actions">
+      <button class="btn outline" onclick="event.stopPropagation();navigateTo('prestored-pay')">
+        <i class="fas fa-qrcode"></i> 客户付款码
+      </button>
+    </div>
+  </div>
+
+  <div class="order-card" data-status="done" onclick="navigateTo('prestored-detail')">
+    <div class="top">
+      <span class="order-no">
+        YC202604280015
+        <span class="copy-btn" onclick="event.stopPropagation();copyText('YC202604280015',this)" style="font-size:11px;color:var(--text-light);cursor:pointer;margin-left:4px"><i class="far fa-copy"></i></span>
+      </span>
+      <span class="status-badge delivered">✅ 已完成</span>
+    </div>
+    <div class="customer">爱婴坊 · 赵丽</div>
+    <div style="font-size:12px;color:var(--text-secondary);margin-top:2px">
+      <i class="fas fa-tag" style="font-size:10px;margin-right:2px"></i> 倍耀香预存活动
+    </div>
+    <div class="detail" style="margin-top:4px">
+      <span class="left" style="font-size:12px">已购 <strong style="color:var(--text);font-weight:600">10箱</strong> · 可用 <strong style="color:var(--text-light);font-weight:600">0箱</strong></span>
+      <span class="right">¥12,000</span>
+    </div>
+    <div class="actions">
+      <button class="btn outline" onclick="event.stopPropagation();navigateTo('prestored-detail')">详情</button>
+    </div>
+  </div>
+<script>
+function switchPrestoreTab(el, status) {
+  document.querySelectorAll('#prestoreTabs .tab-item').forEach(function(t){t.classList.remove('active')});
+  el.classList.add('active');
+  document.querySelectorAll('.order-card').forEach(function(c){
+    c.style.display = (status==='all'||c.dataset.status===status) ? 'block' : 'none';
+  });
+}
+</script>
+</div>
